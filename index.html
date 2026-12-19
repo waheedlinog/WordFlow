@@ -222,9 +222,9 @@
 
     <script>
         /* ==========================================
-           1. بيانات الدروس الفعلية (CURRICULUM_DATA)
+           1. بيانات الدروس الموسعة (مفرد + جمع + شرح + 3 أمثلة)
         =========================================== */
-        const STORAGE_KEY = 'wordflow_roadmap_v2';
+        const STORAGE_KEY = 'wordflow_roadmap_v3';
         let userState = loadState();
         let currentLang = userState.targetLang || 'de';
 
@@ -233,39 +233,94 @@
                 speechLang: 'de-DE', nameAr: 'الألمانية',
                 lessons: [
                     {
-                        num: 1, title: 'التحيات والتعارف', tip: 'احفظ الاسم مع أداته: der (مذكر)، die (مؤنث)، das (محايد).',
+                        num: 1, title: 'في المطبخ والمطعم', tip: 'في الألمانية تُجمع الأسماء بطرق مختلفة، وأداة الجمع دائماً die.',
                         words: [
-                            { word: 'Guten Morgen', article: '', phonetic: '[guːtn̩ mɔʁɡn̩]', ar: 'صباح الخير', ex: 'Guten Morgen, wie geht es Ihnen?' },
-                            { word: 'Entschuldigung', article: '', phonetic: '[ɛntˈʃʊldɪɡʊŋ]', ar: 'عفواً / المعذرة', ex: 'Entschuldigung, können Sie mir helfen?' },
-                            { word: 'Freund', article: 'der', phonetic: '[fʁɔɪ̯nt]', ar: 'الصديق', ex: 'Mein Freund wohnt in Berlin.' },
-                            { word: 'Sprache', article: 'die', phonetic: '[ˈʃpʁaːxə]', ar: 'اللغة', ex: 'Deutsch ist eine interessante Sprache.' }
+                            {
+                                article: 'die', word: 'Küche', plural: 'die Küchen', phonetic: '[ˈkʏçə]', ar: 'المطبخ',
+                                note: 'تُستخدم للمطبخ المنزلي أو مطبخ المطعم، وتُستخدم أيضاً بمعنى أسلوب الطبخ (مثل: die italienische Küche).',
+                                examples: [
+                                    { text: 'Die Küche ist heute sehr sauber.', ar: 'المطبخ نظيف جداً اليوم.' },
+                                    { text: 'Ich arbeite in einer großen Küche.', ar: 'أنا أعمل في مطبخ كبير.' },
+                                    { text: 'Die italienische Küche schmeckt wunderbar.', ar: 'المطبخ الإيطالي طعمه رائع.' }
+                                ]
+                            },
+                            {
+                                article: 'das', word: 'Messer', plural: 'die Messer', phonetic: '[ˈmɛsɐ]', ar: 'السكين',
+                                note: 'كلمة Messer لا يتغير شكلها في الجمع، يتغير فقط الأداة من das إلى die.',
+                                examples: [
+                                    { text: 'Das Messer liegt auf dem Tisch.', ar: 'السكين موضوع على الطاولة.' },
+                                    { text: 'Dieses Messer ist sehr scharf.', ar: 'هذه السكين حادة جداً.' },
+                                    { text: 'Die Messer sind schon sauber.', ar: 'السكاكين نظيفة بالفعل.' }
+                                ]
+                            },
+                            {
+                                article: 'der', word: 'Gast', plural: 'die Gäste', phonetic: '[ɡast]', ar: 'الضيف / الزبون',
+                                note: 'عند الجمع يضاف حرف e ويتحول حرف a إلى ä (Umlaut).',
+                                examples: [
+                                    { text: 'Der Gast trinkt eine Tasse Kaffee.', ar: 'الضيف يشرب فنجان قهوة.' },
+                                    { text: 'Heute kommen viele Gäste ins Restaurant.', ar: 'اليوم يأتي العديد من الضيوف إلى المطعم.' },
+                                    { text: 'Der Gast ist sehr zufrieden mit dem Essen.', ar: 'الضيف راضٍ جداً عن الطعام.' }
+                                ]
+                            },
+                            {
+                                article: 'die', word: 'Rechnung', plural: 'die Rechnungen', phonetic: '[ˈʁɛçnʊŋ]', ar: 'الفاتورة',
+                                note: 'الأسماء التي تنتهي بـ -ung دائماً مؤنثة (die) وتُجمع بإضافة -en.',
+                                examples: [
+                                    { text: 'Die Rechnung, bitte!', ar: 'الفاتورة من فضلك!' },
+                                    { text: 'Kann ich die Rechnung mit Karte bezahlen?', ar: 'هل يمكنني دفع الفاتورة بالبطاقة؟' },
+                                    { text: 'Ich habe die Rechnungen schon geprüft.', ar: 'لقد راجعت الفواتير بالفعل.' }
+                                ]
+                            },
+                            {
+                                article: 'der', word: 'Teller', plural: 'die Teller', phonetic: '[ˈtɛlɐ]', ar: 'الطبق',
+                                note: 'لا يتغير شكل الكلمة في الجمع، الأداة فقط تصبح die.',
+                                examples: [
+                                    { text: 'Der Teller ist sehr heiß.', ar: 'الطبق ساخن جداً.' },
+                                    { text: 'Bitte bring drei saubere Teller.', ar: 'من فضلك أحضر ثلاثة أطباق نظيفة.' },
+                                    { text: 'Die Suppe ist schon auf dem Teller.', ar: 'الشوربة أصبحت في الطبق بالفعل.' }
+                                ]
+                            },
+                            {
+                                article: 'die', word: 'Gabel', plural: 'die Gabeln', phonetic: '[ˈɡaːbl̩]', ar: 'الشوكة',
+                                note: 'تُجمع بإضافة حرف n فقط في النهاية.',
+                                examples: [
+                                    { text: 'Wo ist meine Gabel?', ar: 'أين شوكتي؟' },
+                                    { text: 'Ich brauche ein Messer und eine Gabel.', ar: 'أحتاج سكيناً وشوكة.' },
+                                    { text: 'Die Gabeln liegen in der Schublade.', ar: 'الشوك موجودة في الدرج.' }
+                                ]
+                            }
                         ]
                     },
                     {
-                        num: 2, title: 'في المطبخ والمطعم', tip: 'الأسماء في الألمانية تُكتب دائماً بحرف كبير في بدايتها.',
+                        num: 2, title: 'الطعام والمشروبات', tip: 'احفظ الأسماء التي ليس لها جمع عادةً مثل الماء والحليب.',
                         words: [
-                            { word: 'Küche', article: 'die', phonetic: '[ˈkʏçə]', ar: 'المطبخ', ex: 'Die Küche ist heute sehr sauber.' },
-                            { word: 'Messer', article: 'das', phonetic: '[ˈmɛsɐ]', ar: 'السكين', ex: 'Das Messer liegt auf dem Tisch.' },
-                            { word: 'Gast', article: 'der', phonetic: '[ɡast]', ar: 'الضيف / الزبون', ex: 'Der Gast trinkt einen Kaffee.' },
-                            { word: 'Rechnung', article: 'die', phonetic: '[ˈʁɛçnʊŋ]', ar: 'الفاتورة', ex: 'Die Rechnung, bitte!' }
-                        ]
-                    },
-                    {
-                        num: 3, title: 'الطعام والمشروبات', tip: 'استخدم فعل trinken للشرب وفعل essen للأكل.',
-                        words: [
-                            { word: 'Wasser', article: 'das', phonetic: '[ˈvasɐ]', ar: 'الماء', ex: 'Ich trinke jeden Tag viel Wasser.' },
-                            { word: 'Brot', article: 'das', phonetic: '[bʁoːt]', ar: 'الخبز', ex: 'Das Brot schmeckt frisch und lecker.' },
-                            { word: 'Kaffee', article: 'der', phonetic: '[ˈkafe]', ar: 'القهوة', ex: 'Ich möchte eine Tasse Kaffee.' },
-                            { word: 'Zeit', article: 'die', phonetic: '[t͡saɪ̯t]', ar: 'الوقت', ex: 'Hast du heute etwas Zeit?' }
-                        ]
-                    },
-                    {
-                        num: 4, title: 'المواعيد والخبرة', tip: 'الفعل في الجملة الألمانية العادية يأتي دائماً في المركز الثاني.',
-                        words: [
-                            { word: 'Bahnhof', article: 'der', phonetic: '[ˈbaːnhoːf]', ar: 'محطة القطار', ex: 'Der Bahnhof ist nicht weit von hier.' },
-                            { word: 'Termin', article: 'der', phonetic: '[tɛʁˈmiːn]', ar: 'الموعد', ex: 'Ich habe morgen einen Termin.' },
-                            { word: 'Erfahrung', article: 'die', phonetic: '[ɛɐ̯ˈfaːʁʊŋ]', ar: 'الخبرة', ex: 'Ich habe drei Jahre Erfahrung.' },
-                            { word: 'vorbereiten', article: '', phonetic: '[ˈfoːɐ̯bəˌʁaɪ̯tn̩]', ar: 'يُحضّر', ex: 'Wir müssen das Essen vorbereiten.' }
+                            {
+                                article: 'das', word: 'Wasser', plural: 'die Wässer (نادر)', phonetic: '[ˈvasɐ]', ar: 'الماء',
+                                note: 'كلمة Wasser تُستخدم عادةً بالمفرد كاسم غير معدود.',
+                                examples: [
+                                    { text: 'Ich trinke jeden Tag viel Wasser.', ar: 'أشرب الكثير من الماء كل يوم.' },
+                                    { text: 'Ein Glas kaltes Wasser, bitte.', ar: 'كوب ماء بارد من فضلك.' },
+                                    { text: 'Das Wasser kocht schon.', ar: 'الماء يغلي بالفعل.' }
+                                ]
+                            },
+                            {
+                                article: 'das', word: 'Brot', plural: 'die Brote', phonetic: '[bʁoːt]', ar: 'الخبز',
+                                note: 'تُجمع بإضافة -e عندما نقصد أنواع أو أرغفة خبز متعددة.',
+                                examples: [
+                                    { text: 'Das Brot schmeckt frisch und lecker.', ar: 'الخبز طعمه طازج ولذيذ.' },
+                                    { text: 'Wir kaufen zwei Brote beim Bäcker.', ar: 'نشتري رغيفين خبز من المخبز.' },
+                                    { text: 'Möchtest du Brot mit Käse?', ar: 'هل تريد خبزاً بالجبن؟' }
+                                ]
+                            },
+                            {
+                                article: 'der', word: 'Kaffee', plural: 'die Kaffees', phonetic: '[ˈkafe]', ar: 'القهوة',
+                                note: 'عند طلب أكثر من فنجان قهوة نستخدم الجمع die Kaffees.',
+                                examples: [
+                                    { text: 'Ich trinke morgens gern einen Kaffee.', ar: 'أحب شرب قهوة في الصباح.' },
+                                    { text: 'Der Kaffee ist heute sehr stark.', ar: 'القهوة اليوم قوية جداً.' },
+                                    { text: 'Zwei Kaffees, bitte!', ar: 'فنجانان من القهوة من فضلك!' }
+                                ]
+                            }
                         ]
                     }
                 ]
@@ -274,11 +329,26 @@
                 speechLang: 'en-US', nameAr: 'الإنجليزية',
                 lessons: [
                     {
-                        num: 1, title: 'التحيات والتعارف', tip: 'استخدم المضارع البسيط للعادات اليومية.',
+                        num: 1, title: 'في المطبخ والمطعم', tip: 'في الإنجليزية معظم الأسماء تُجمع بإضافة s أو es.',
                         words: [
-                            { word: 'Good morning', article: '', phonetic: '/ɡʊd ˈmɔːrnɪŋ/', ar: 'صباح الخير', ex: 'Good morning, how are you?' },
-                            { word: 'Excuse me', article: '', phonetic: '/ɪkˈskjuːz mi/', ar: 'عفواً / لو سمحت', ex: 'Excuse me, can you help me?' },
-                            { word: 'Friend', article: '', phonetic: '/frend/', ar: 'الصديق', ex: 'My friend and I practice daily.' }
+                            {
+                                article: '', word: 'Kitchen', plural: 'Kitchens', phonetic: '/ˈkɪtʃɪn/', ar: 'المطبخ',
+                                note: 'تُستخدم لمكان الطبخ في المنزل أو المطعم.',
+                                examples: [
+                                    { text: 'The kitchen is very clean today.', ar: 'المطبخ نظيف جداً اليوم.' },
+                                    { text: 'I work in a busy Italian kitchen.', ar: 'أعمل في مطبخ إيطالي مزدحم.' },
+                                    { text: 'Most modern kitchens have good lighting.', ar: 'معظم المطابخ الحديثة بها إضاءة جيدة.' }
+                                ]
+                            },
+                            {
+                                article: '', word: 'Knife', plural: 'Knives', phonetic: '/naɪf/', ar: 'السكين',
+                                note: 'حرف k صامت، وعند الجمع تتحول fe إلى ves.',
+                                examples: [
+                                    { text: 'Please put the knife next to the plate.', ar: 'من فضلك ضع السكين بجانب الطبق.' },
+                                    { text: 'This chef knife is very sharp.', ar: 'سكين الشيف هذه حادة جداً.' },
+                                    { text: 'Wash all the knives carefully.', ar: 'اغسل جميع السكاكين بحذر.' }
+                                ]
+                            }
                         ]
                     }
                 ]
@@ -293,7 +363,7 @@
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) return JSON.parse(raw);
             } catch (e) {}
-            return { xp: 75, targetLang: 'de', completed: [1, 2, 3] };
+            return { xp: 75, targetLang: 'de', completed: [] };
         }
 
         function saveState() {
@@ -413,7 +483,7 @@
         }
 
         /* ==========================================
-           4. نظام دراسة الدرس كلمة بكلمة (Duolingo Style)
+           4. نظام دراسة الدرس كلمة بكلمة (مفرد + جمع + شرح + 3 أمثلة)
         =========================================== */
         let activeLessonWords = [];
         let activeLessonNum = null;
@@ -450,11 +520,26 @@
             const pct = Math.round(((activeWordIdx + 1) / total) * 100);
             const fullWord = (w.article ? w.article + ' ' : '') + w.word;
             const safeWord = fullWord.replace(/'/g, "\\'");
-            const safeEx = w.ex.replace(/'/g, "\\'");
+
+            const exList = w.examples ? w.examples : (w.ex ? [{ text: w.ex, ar: '' }] : []);
+            const examplesHtml = exList.map((ex, i) => {
+                const safeEx = ex.text.replace(/'/g, "\\'");
+                return `
+                    <div class="p-2.5 rounded-2xl bg-white/90 dark:bg-[#1a211e]/80 flex items-start justify-between gap-2 text-right border border-sage-100 dark:border-sage-700/40">
+                        <div class="flex-1">
+                            <div class="text-xs font-bold text-sage-800 dark:text-sage-100 latin-text text-left">${i + 1}. ${ex.text}</div>
+                            ${ex.ar ? `<div class="text-[11px] text-sage-500 dark:text-sage-300 mt-1">${ex.ar}</div>` : ''}
+                        </div>
+                        <button onclick="speakText('${safeEx}')" class="w-8 h-8 rounded-xl bg-sage-100 dark:bg-sage-800 text-sage-700 dark:text-sage-200 shrink-0 flex items-center justify-center">
+                            <i class="fa-solid fa-play text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
 
             document.getElementById('modal-title').innerText = `الدرس ${activeLessonNum}: ${title}`;
             document.getElementById('modal-body').innerHTML = `
-                <div class="mb-4">
+                <div class="mb-3">
                     <div class="flex justify-between text-[11px] font-bold text-sage-500 mb-1">
                         <span>كلمة ${activeWordIdx + 1} من ${total}</span>
                         <span>${pct}%</span>
@@ -464,24 +549,32 @@
                     </div>
                 </div>
 
-                <div class="p-5 rounded-3xl bg-sage-50 dark:bg-sage-800/60 border border-sage-200/70 dark:border-sage-700/50 text-center mb-4">
-                    <div class="text-2xl font-extrabold text-sage-800 dark:text-white latin-text mb-1">
-                        ${w.article ? `<span class="text-sage-600 dark:text-sage-300">${w.article}</span> ` : ''}${w.word}
+                <div class="p-4 rounded-3xl bg-sage-50 dark:bg-sage-800/60 border border-sage-200/70 dark:border-sage-700/50 text-center mb-4 space-y-3">
+                    <div>
+                        <div class="text-2xl font-extrabold text-sage-800 dark:text-white latin-text">
+                            ${w.article ? `<span class="text-sage-600 dark:text-sage-300">${w.article}</span> ` : ''}${w.word}
+                        </div>
+                        <div class="text-xs text-sage-500 mt-0.5">${w.phonetic || ''}</div>
+                        ${w.plural ? `<div class="inline-block mt-2 px-3 py-1 rounded-full bg-white dark:bg-[#1a211e] text-[11px] font-bold text-sage-700 dark:text-sage-200 border border-sage-200/70 dark:border-sage-700/50 latin-text">الجمع: ${w.plural}</div>` : ''}
                     </div>
-                    <div class="text-xs text-sage-500 mb-3">${w.phonetic}</div>
-                    <button onclick="speakText('${safeWord}')" class="px-4 py-2 rounded-full bg-white dark:bg-[#1a211e] text-sage-700 dark:text-sage-200 text-xs font-extrabold shadow-sm mb-4">
+
+                    <button onclick="speakText('${safeWord}')" class="px-4 py-1.5 rounded-full bg-white dark:bg-[#1a211e] text-sage-700 dark:text-sage-200 text-xs font-extrabold shadow-sm">
                         <i class="fa-solid fa-volume-high ml-1"></i> استمع للكلمة
                     </button>
-                    <div class="text-xl font-extrabold text-sage-700 dark:text-sage-100 border-t border-sage-200/70 dark:border-sage-700/40 pt-3">
+
+                    <div class="text-lg font-extrabold text-sage-700 dark:text-sage-100 border-t border-sage-200/70 dark:border-sage-700/40 pt-2">
                         ${w.ar}
                     </div>
-                    <div class="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-[#1a211e]/70 flex items-center justify-between gap-2 text-left">
-                        <span class="text-xs font-bold text-sage-700 dark:text-sage-200 latin-text">${w.ex}</span>
-                        <button onclick="speakText('${safeEx}')" class="w-8 h-8 rounded-xl bg-sage-100 dark:bg-sage-800 text-sage-700 dark:text-sage-200 shrink-0"><i class="fa-solid fa-play text-[10px]"></i></button>
+
+                    ${w.note ? `<div class="text-[11px] bg-[#f2ebe1] dark:bg-[#332c24] text-[#6b4f2e] dark:text-[#e5c9a3] p-2.5 rounded-xl text-right leading-relaxed"><i class="fa-solid fa-lightbulb ml-1"></i> ${w.note}</div>` : ''}
+
+                    <div class="space-y-2 text-right">
+                        <div class="text-[11px] font-extrabold text-sage-600 dark:text-sage-300">أمثلة الاستخدام:</div>
+                        ${examplesHtml}
                     </div>
                 </div>
 
-                <button onclick="nextLessonStep('${title.replace(/'/g, "\\'")}', '${tip.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-sm">
+                <button onclick="nextLessonStep('${title.replace(/'/g, "\\'")}', '${(tip || '').replace(/'/g, "\\'")}')" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-sm">
                     ${activeWordIdx + 1 < total ? 'التالي ←' : 'إتمام الدرس وفتح التالي (+25 XP) ✓'}
                 </button>
             `;
