@@ -20,7 +20,6 @@
                     },
                     colors: {
                         cream: '#f6f7f0',
-                        sand: '#e8dfc8',
                         sage: {
                             50: '#f1f5f3',
                             100: '#e2ebe6',
@@ -73,18 +72,6 @@
             box-shadow: 0 6px 0 #1c211e;
         }
 
-        /* Active callout card */
-        .current-card {
-            background: rgba(255, 253, 247, 0.96);
-            border: 2px solid #dfd3b5;
-            box-shadow: 0 10px 26px -10px rgba(39,56,48,0.16);
-        }
-        .dark .current-card {
-            background: #242d29;
-            border-color: #3f4e47;
-        }
-
-        /* Dropdown menu */
         .top-menu-dropdown {
             box-shadow: 0 14px 36px -8px rgba(39, 56, 48, 0.22);
             transform-origin: top left;
@@ -101,9 +88,8 @@
     <!-- ================= HEADER ================= -->
     <header class="sticky top-0 z-40 bg-[#f6f7f0]/90 dark:bg-[#1a211e]/90 backdrop-blur-md border-b border-[#e5e2d5] dark:border-sage-800/60">
         <div class="max-w-md mx-auto px-4 pt-3 pb-2.5">
-            <!-- Brand Row -->
             <div class="flex items-center justify-between">
-                <div class="w-9"></div> <!-- Spacer for centering -->
+                <div class="w-9"></div>
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-leaf text-lg"></i>
@@ -114,15 +100,13 @@
                     </div>
                 </div>
 
-                <!-- 3-Dots Menu Button -->
+                <!-- 3-Dots Menu -->
                 <div class="relative">
                     <button id="menu-btn" onclick="toggleTopMenu(event)" class="w-9 h-9 rounded-full hover:bg-sage-100 dark:hover:bg-sage-800 text-sage-800 dark:text-sage-200 flex items-center justify-center transition">
                         <i class="fa-solid fa-ellipsis-vertical text-lg"></i>
                     </button>
-
-                    <!-- Dropdown Menu -->
                     <div id="top-menu" class="hidden top-menu-dropdown absolute left-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#242d29] border border-[#e7e2d5] dark:border-sage-700/50 py-2 z-50 text-sm">
-                        <button onclick="openModal('profile')" class="w-full text-right px-4 py-2.5 hover:bg-sage-50 dark:hover:bg-sage-800/60 flex flex-col">
+                        <button onclick="openMenuInfo('profile')" class="w-full text-right px-4 py-2.5 hover:bg-sage-50 dark:hover:bg-sage-800/60 flex flex-col">
                             <span class="font-bold text-sage-800 dark:text-white">• الملف الشخصي</span>
                             <span class="text-[11px] text-sage-500 mr-3">(للأصدقاء والمشاركين)</span>
                         </button>
@@ -131,21 +115,20 @@
                             • التقدم والإحصائيات
                         </button>
                         <div class="mx-3 border-t border-sage-100 dark:border-sage-700/40"></div>
-                        <button onclick="openModal('lang')" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
+                        <button onclick="openMenuInfo('lang')" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
                             • اللغات
                         </button>
                         <div class="mx-3 border-t border-sage-100 dark:border-sage-700/40"></div>
-                        <button onclick="openModal('voice')" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
+                        <button onclick="openMenuInfo('voice')" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
                             • ضبط الصوت
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Theme & XP Row -->
             <div class="flex items-center justify-end gap-2 mt-2">
                 <div class="flex items-center gap-1.5 bg-[#e6efe9] dark:bg-sage-800/80 text-sage-700 dark:text-sage-200 px-3 py-1 rounded-full text-xs font-extrabold">
-                    <span id="xp-val">120</span> XP <i class="fa-solid fa-seedling text-sage-600 dark:text-sage-300"></i>
+                    <span id="xp-val">75</span> XP <i class="fa-solid fa-seedling text-sage-600 dark:text-sage-300"></i>
                 </div>
                 <button id="theme-btn" class="w-8 h-8 rounded-full bg-white dark:bg-sage-800 border border-[#e3e0d3] dark:border-sage-700 text-sage-700 dark:text-[#e5c9a3] flex items-center justify-center shadow-sm">
                     <i class="fa-solid fa-moon dark:hidden text-xs"></i>
@@ -158,50 +141,21 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="flex-1 w-full max-w-md mx-auto px-4 pt-2 pb-6">
 
-        <!-- 1. ROADMAP / LESSONS TAB -->
+        <!-- 1. ROADMAP / LESSONS TAB (30 lessons + Final Exam) -->
         <section id="tab-lessons" class="relative">
-            <!-- Finish Trophy -->
             <div class="text-center mt-2 mb-1 relative z-10">
                 <div class="inline-flex flex-col items-center">
-                    <div class="relative flex items-center justify-center">
-                        <i class="fa-solid fa-trophy text-4xl text-[#e0ab43] drop-shadow-sm"></i>
-                        <i class="fa-solid fa-flag-checkered text-xl text-sage-700 dark:text-sage-300 -mr-1 mt-3 rotate-12"></i>
-                    </div>
-                    <span class="text-sm font-extrabold text-sage-800 dark:text-sage-100 mt-1">خط النهاية</span>
+                    <i class="fa-solid fa-trophy text-4xl text-[#e0ab43] drop-shadow-sm"></i>
+                    <span class="text-sm font-extrabold text-sage-800 dark:text-sage-100 mt-1">خط النهاية (30 درس + امتحان)</span>
                 </div>
             </div>
 
-            <!-- Winding SVG Path + Nodes Container -->
-            <div class="relative w-full h-[760px] mx-auto" id="roadmap-container">
-                <!-- Winding Road SVG (Background) -->
-                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 760" preserveAspectRatio="xMidYMin slice">
-                    <!-- Uncompleted Road (Sand/Beige) -->
-                    <path d="M 180 710 C 60 660, 60 610, 180 570 C 300 530, 300 470, 180 430 C 60 390, 60 320, 180 280 C 300 240, 300 170, 180 120 C 120 95, 160 40, 180 15"
-                          fill="none" stroke="#e4dac2" stroke-width="34" stroke-linecap="round" class="dark:opacity-25"/>
-                    <path d="M 180 710 C 60 660, 60 610, 180 570 C 300 530, 300 470, 180 430 C 60 390, 60 320, 180 280 C 300 240, 300 170, 180 120 C 120 95, 160 40, 180 15"
-                          fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" class="opacity-80 dark:opacity-20"/>
-
-                    <!-- Completed Road Segment (Sage Green up to Lesson 4) -->
-                    <path d="M 180 710 C 60 660, 60 610, 180 570 C 300 530, 300 470, 180 430 C 110 405, 85 375, 120 340"
-                          fill="none" stroke="#96bba4" stroke-width="34" stroke-linecap="round"/>
-                    <path d="M 180 710 C 60 660, 60 610, 180 570 C 300 530, 300 470, 180 430 C 110 405, 85 375, 120 340"
-                          fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" class="opacity-75"/>
-                </svg>
-
-                <!-- Decorative Trees & Icons -->
-                <i class="fa-solid fa-tree text-3xl text-[#7aa67f] absolute top-[80px] left-[22%]"></i>
-                <i class="fa-solid fa-tree text-2xl text-[#6e9c73] absolute top-[310px] right-[18%]"></i>
-                <i class="fa-solid fa-award text-xl text-[#d9a23b] absolute top-[105px] right-[26%]"></i>
-                <i class="fa-solid fa-book-open text-xl text-[#c49d6e] absolute top-[210px] left-[16%]"></i>
-                <i class="fa-regular fa-comment-dots text-xl text-sage-500/70 absolute top-[145px] left-[16%]"></i>
-                <i class="fa-regular fa-comment-dots text-xl text-sage-500/70 absolute top-[450px] left-[20%]"></i>
-
-                <!-- Lesson Nodes injected dynamically by JS -->
+            <div class="relative w-full mx-auto" id="roadmap-container">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMin slice"></svg>
                 <div id="roadmap-nodes" class="relative z-10 w-full h-full"></div>
             </div>
 
-            <!-- Start Flag -->
-            <div class="text-center -mt-4 pb-4 relative z-10">
+            <div class="text-center mt-2 pb-4 relative z-10">
                 <i class="fa-solid fa-flag-checkered text-3xl text-sage-700 dark:text-sage-300"></i>
                 <div class="text-sm font-extrabold text-sage-800 dark:text-sage-100 mt-1">خط البداية</div>
             </div>
@@ -220,14 +174,6 @@
                 <h3 class="font-extrabold text-base text-sage-800 dark:text-white latin-text text-left mt-1">Ein ruhiger Morgen im Café</h3>
                 <p class="text-xs text-sage-600 dark:text-sage-300 mt-0.5">صباح هادئ في المقهى • مع الاسكربت والترجمة الصوتية</p>
             </div>
-            <div class="bg-white dark:bg-[#242d29] p-4 rounded-2xl border border-[#e6e0d2] dark:border-sage-700/40 shadow-sm">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-[#f2ebe1] text-[#8a6532]">A2</span>
-                    <span class="text-xs text-sage-500">4 دقائق</span>
-                </div>
-                <h3 class="font-extrabold text-base text-sage-800 dark:text-white latin-text text-left mt-1">Der neue Kollege in der Küche</h3>
-                <p class="text-xs text-sage-600 dark:text-sage-300 mt-0.5">الزميل الجديد في المطبخ • مع الاسكربت والترجمة الصوتية</p>
-            </div>
         </section>
 
         <!-- 3. PROGRESS & PARTICIPANTS TAB -->
@@ -241,14 +187,7 @@
                         <span class="w-8 h-8 rounded-full bg-[#e0ab43] text-white font-extrabold flex items-center justify-center text-sm">1</span>
                         <span class="font-extrabold text-sage-800 dark:text-white">أنت (وحيد)</span>
                     </div>
-                    <span class="font-extrabold text-sage-600 dark:text-sage-300">120 XP</span>
-                </div>
-                <div class="flex items-center justify-between p-3 rounded-2xl">
-                    <div class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-full bg-sage-200 dark:bg-sage-700 text-sage-800 dark:text-white font-extrabold flex items-center justify-center text-sm">2</span>
-                        <span class="font-bold text-sage-700 dark:text-sage-200">صديق مشارك</span>
-                    </div>
-                    <span class="font-bold text-sage-500">95 XP</span>
+                    <span class="font-extrabold text-sage-600 dark:text-sage-300" id="progress-xp">75 XP</span>
                 </div>
             </div>
         </section>
@@ -272,27 +211,26 @@
         </div>
     </nav>
 
-    <!-- ================= SIMPLE MODAL (For Menu Items) ================= -->
-    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end justify-center p-0" onclick="if(event.target===this) closeModal()">
-        <div class="w-full max-w-md bg-white dark:bg-[#242d29] rounded-t-3xl p-6 shadow-2xl">
-            <div class="w-12 h-1.5 bg-sage-200 dark:bg-sage-700 rounded-full mx-auto mb-4"></div>
+    <!-- ================= MODAL (Bottom Sheet for Lessons / Exam / Info) ================= -->
+    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end justify-center p-0" onclick="if(event.target===this) closeModal()">
+        <div class="w-full max-w-md bg-white dark:bg-[#242d29] rounded-t-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div class="w-12 h-1.5 bg-sage-200 dark:bg-sage-700 rounded-full mx-auto mb-3"></div>
             <h3 id="modal-title" class="text-lg font-extrabold text-sage-800 dark:text-white mb-2"></h3>
-            <p id="modal-body" class="text-sm text-sage-600 dark:text-sage-300 mb-5"></p>
-            <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm">إغلاق</button>
+            <div id="modal-body" class="text-sm text-sage-600 dark:text-sage-300"></div>
         </div>
     </div>
 
-        <script>
+    <script>
         /* ==========================================
            1. بيانات الدروس الفعلية (CURRICULUM_DATA)
         =========================================== */
-        const STORAGE_KEY = 'wordflow_roadmap_v1';
+        const STORAGE_KEY = 'wordflow_roadmap_v2';
         let userState = loadState();
         let currentLang = userState.targetLang || 'de';
 
         const CURRICULUM_DATA = {
             de: {
-                speechLang: 'de-DE', nameAr: 'الألمانية', dir: 'ltr',
+                speechLang: 'de-DE', nameAr: 'الألمانية',
                 lessons: [
                     {
                         num: 1, title: 'التحيات والتعارف', tip: 'احفظ الاسم مع أداته: der (مذكر)، die (مؤنث)، das (محايد).',
@@ -329,35 +267,11 @@
                             { word: 'Erfahrung', article: 'die', phonetic: '[ɛɐ̯ˈfaːʁʊŋ]', ar: 'الخبرة', ex: 'Ich habe drei Jahre Erfahrung.' },
                             { word: 'vorbereiten', article: '', phonetic: '[ˈfoːɐ̯bəˌʁaɪ̯tn̩]', ar: 'يُحضّر', ex: 'Wir müssen das Essen vorbereiten.' }
                         ]
-                    },
-                    {
-                        num: 5, title: 'التخطيط والقرارات', tip: 'بعد لأن (weil) ينتقل الفعل المُصرّف إلى نهاية الجملة.',
-                        words: [
-                            { word: 'entscheiden', article: '', phonetic: '[ɛntˈʃaɪ̯dn̩]', ar: 'يقرر', ex: 'Wir müssen uns heute entscheiden.' },
-                            { word: 'Erfolg', article: 'der', phonetic: '[ɛɐ̯ˈfɔlk]', ar: 'النجاح', ex: 'Ich wünsche dir viel Erfolg!' },
-                            { word: 'Lösung', article: 'die', phonetic: '[ˈløːzʊŋ]', ar: 'الحل', ex: 'Wir finden eine kluge Lösung.' }
-                        ]
-                    },
-                    {
-                        num: 6, title: 'العمل والمسؤولية', tip: 'احفظ الأفعال مع حروف الجر التي تأتي معها دائماً.',
-                        words: [
-                            { word: 'Verantwortung', article: 'die', phonetic: '[fɛɐ̯ˈʔantvɔʁtʊŋ]', ar: 'المسؤولية', ex: 'Jeder trägt Verantwortung.' },
-                            { word: 'unterstützen', article: '', phonetic: '[ˌʊntɐˈʃtʏt͡sn̩]', ar: 'يدعم / يساند', ex: 'Freunde unterstützen sich.' },
-                            { word: 'Gelegenheit', article: 'die', phonetic: '[ɡəˈleːɡn̩haɪ̯t]', ar: 'الفرصة', ex: 'Das ist eine gute Gelegenheit.' }
-                        ]
-                    },
-                    {
-                        num: 7, title: 'المراجعة والتقدم', tip: 'الاستمرار على خطوات يومية صغيرة هو أسرع طريق للإتقان.',
-                        words: [
-                            { word: 'Fortschritt', article: 'der', phonetic: '[ˈfɔʁtʃʁɪt]', ar: 'التقدم', ex: 'Man sieht deutlichen Fortschritt.' },
-                            { word: 'Gleichgewicht', article: 'das', phonetic: '[ˈɡlaɪ̯çɡəvɪçt]', ar: 'التوازن', ex: 'Gleichgewicht ist sehr wichtig.' },
-                            { word: 'zuverlässig', article: '', phonetic: '[ˈt͡suːfɛɐ̯ˌlɛsɪç]', ar: 'موثوق', ex: 'Ein zuverlässiger Kollege hilft immer.' }
-                        ]
                     }
                 ]
             },
             en: {
-                speechLang: 'en-US', nameAr: 'الإنجليزية', dir: 'ltr',
+                speechLang: 'en-US', nameAr: 'الإنجليزية',
                 lessons: [
                     {
                         num: 1, title: 'التحيات والتعارف', tip: 'استخدم المضارع البسيط للعادات اليومية.',
@@ -365,14 +279,6 @@
                             { word: 'Good morning', article: '', phonetic: '/ɡʊd ˈmɔːrnɪŋ/', ar: 'صباح الخير', ex: 'Good morning, how are you?' },
                             { word: 'Excuse me', article: '', phonetic: '/ɪkˈskjuːz mi/', ar: 'عفواً / لو سمحت', ex: 'Excuse me, can you help me?' },
                             { word: 'Friend', article: '', phonetic: '/frend/', ar: 'الصديق', ex: 'My friend and I practice daily.' }
-                        ]
-                    },
-                    {
-                        num: 2, title: 'في المطبخ والمطعم', tip: 'انتبه لنطق حرف k صامت في كلمة knife.',
-                        words: [
-                            { word: 'Kitchen', article: '', phonetic: '/ˈkɪtʃɪn/', ar: 'المطبخ', ex: 'The kitchen is clean and bright.' },
-                            { word: 'Knife', article: '', phonetic: '/naɪf/', ar: 'السكين', ex: 'Put the knife next to the plate.' },
-                            { word: 'Guest', article: '', phonetic: '/ɡest/', ar: 'الضيف', ex: 'Every guest feels welcome here.' }
                         ]
                     }
                 ]
@@ -397,93 +303,122 @@
             } catch (e) {}
             const xpEl = document.getElementById('xp-val');
             if (xpEl) xpEl.innerText = userState.xp;
+            const progXp = document.getElementById('progress-xp');
+            if (progXp) progXp.innerText = `${userState.xp} XP`;
         }
 
         /* ==========================================
-           3. خريطة المسار التفاعلية (Roadmap)
+           3. خريطة المسار التفاعلية (30 درس + امتحان)
         =========================================== */
-        const NODE_POSITIONS = [
-            { num: 1, x: 24, y: 610, labelSide: 'right' },
-            { num: 2, x: 56, y: 515, labelSide: 'left'  },
-            { num: 3, x: 24, y: 425, labelSide: 'right' },
-            { num: 4, x: 42, y: 315, labelSide: 'left'  },
-            { num: 5, x: 24, y: 215, labelSide: 'right' },
-            { num: 6, x: 56, y: 120, labelSide: 'left'  },
-            { num: 7, x: 24, y: 30,  labelSide: 'right' }
-        ];
+        const TOTAL_LESSONS = 30;
+
+        function generateNodePositions() {
+            const positions = [];
+            const stepY = 92;
+            const totalHeight = (TOTAL_LESSONS + 1) * stepY + 120;
+
+            for (let i = 1; i <= TOTAL_LESSONS; i++) {
+                const wave = Math.sin(i * 0.85);
+                const xPercent = 50 + Math.round(wave * 24);
+                const yPos = totalHeight - (i * stepY) - 60;
+                positions.push({
+                    num: i,
+                    type: 'lesson',
+                    x: xPercent,
+                    y: yPos,
+                    labelSide: xPercent >= 50 ? 'left' : 'right'
+                });
+            }
+
+            positions.push({ num: 'exam', type: 'exam', x: 50, y: 40, labelSide: 'left' });
+            return { positions, totalHeight };
+        }
 
         function getLessonStatus(num) {
+            if (num === 'exam') {
+                return userState.completed.length >= TOTAL_LESSONS ? 'current' : 'locked';
+            }
             if (userState.completed.includes(num)) return 'done';
-            const firstIncomplete = NODE_POSITIONS.find(p => !userState.completed.includes(p.num))?.num || 7;
+            let firstIncomplete = TOTAL_LESSONS + 1;
+            for (let i = 1; i <= TOTAL_LESSONS; i++) {
+                if (!userState.completed.includes(i)) {
+                    firstIncomplete = i;
+                    break;
+                }
+            }
             if (num === firstIncomplete) return 'current';
             return 'locked';
         }
 
         function renderRoadmap() {
             const container = document.getElementById('roadmap-nodes');
-            if (!container) return;
+            const wrapper = document.getElementById('roadmap-container');
+            if (!container || !wrapper) return;
+
+            const { positions, totalHeight } = generateNodePositions();
+            wrapper.style.height = `${totalHeight}px`;
             container.innerHTML = '';
 
-            NODE_POSITIONS.forEach(l => {
+            const svg = wrapper.querySelector('svg');
+            if (svg) {
+                svg.setAttribute('viewBox', `0 0 360 ${totalHeight}`);
+                const pts = positions.map(p => ({ x: (p.x / 100) * 360, y: p.y + 24 }));
+                let dPath = `M ${pts[0].x} ${pts[0].y}`;
+                for (let i = 1; i < pts.length; i++) {
+                    const prev = pts[i - 1];
+                    const curr = pts[i];
+                    const midY = (prev.y + curr.y) / 2;
+                    dPath += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
+                }
+                svg.innerHTML = `
+                    <path d="${dPath}" fill="none" stroke="#e4dac2" stroke-width="28" stroke-linecap="round" class="dark:opacity-25"/>
+                    <path d="${dPath}" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" class="opacity-80 dark:opacity-20"/>
+                `;
+            }
+
+            positions.forEach(l => {
                 const status = getLessonStatus(l.num);
                 const nodeWrap = document.createElement('div');
-                nodeWrap.className = 'absolute flex items-center gap-3';
+                nodeWrap.className = 'absolute flex items-center gap-3 -translate-x-1/2';
                 nodeWrap.style.top = `${l.y}px`;
                 nodeWrap.style.left = `${l.x}%`;
 
                 let btnClass = 'node-locked text-[#7e7562] dark:text-sage-300';
-                let icon = '<i class="fa-solid fa-lock text-base"></i>';
+                let icon = l.type === 'exam' ? '<i class="fa-solid fa-graduation-cap text-xl"></i>' : '<i class="fa-solid fa-lock text-sm"></i>';
+
                 if (status === 'done') {
                     btnClass = 'node-done text-white';
-                    icon = '<i class="fa-solid fa-check text-xl"></i>';
+                    icon = '<i class="fa-solid fa-check text-lg"></i>';
                 } else if (status === 'current') {
                     btnClass = 'node-current text-[#6e4c14]';
-                    icon = '<i class="fa-solid fa-person-hiking text-2xl"></i>';
+                    icon = l.type === 'exam' ? '<i class="fa-solid fa-trophy text-xl"></i>' : '<i class="fa-solid fa-person-hiking text-xl"></i>';
                 }
 
-                const nodeBtn = `
-                    <button onclick="openLessonModal(${l.num}, '${status}')" class="w-16 h-12 rounded-full ${btnClass} flex items-center justify-center transition active:scale-95 shrink-0">
-                        ${icon}
-                    </button>
+                const clickFn = l.type === 'exam' ? `openExamModal('${status}')` : `startLessonStepByStep(${l.num}, '${status}')`;
+                const nodeBtn = `<button onclick="${clickFn}" class="w-14 h-11 rounded-full ${btnClass} flex items-center justify-center transition active:scale-95 shrink-0">${icon}</button>`;
+
+                const labelText = l.type === 'exam' ? 'الامتحان النهائي' : `الدرس ${l.num}`;
+                const statusText = status === 'done' ? 'مكتمل ✓' : (status === 'current' ? 'أنت هنا' : 'مقفل');
+                const labelHtml = `
+                    <div class="text-right whitespace-nowrap cursor-pointer bg-white/85 dark:bg-[#242d29]/85 px-2.5 py-1 rounded-xl border border-[#e7e2d5] dark:border-sage-700/40" onclick="${clickFn}">
+                        <div class="text-xs font-extrabold text-sage-800 dark:text-white">${labelText}</div>
+                        <div class="text-[10px] font-bold ${status === 'done' ? 'text-sage-600' : status === 'current' ? 'text-[#b88424]' : 'text-sage-400'}">${statusText}</div>
+                    </div>
                 `;
 
-                const lessonObj = (CURRICULUM_DATA[currentLang]?.lessons || []).find(item => item.num === l.num);
-                const titleTxt = lessonObj ? lessonObj.title : `الدرس ${l.num}`;
-
-                let labelHtml = '';
-                if (status === 'current') {
-                    labelHtml = `
-                        <div class="current-card rounded-2xl p-3 min-w-[152px] text-right cursor-pointer" onclick="openLessonModal(${l.num}, '${status}')">
-                            <div class="text-sm font-extrabold text-sage-800 dark:text-white">الدرس ${l.num}</div>
-                            <div class="text-[11px] font-medium text-sage-600 dark:text-sage-300 mt-0.5">${titleTxt}</div>
-                            <div class="text-[10px] font-bold text-[#b88424] mt-1">أنت هنا • اضغط للبدء</div>
-                        </div>
-                    `;
-                } else {
-                    labelHtml = `
-                        <div class="text-right whitespace-nowrap cursor-pointer" onclick="openLessonModal(${l.num}, '${status}')">
-                            <div class="text-base font-extrabold text-sage-800 dark:text-white">الدرس ${l.num}</div>
-                            ${status === 'done' ? '<div class="text-[11px] font-bold text-sage-600 dark:text-sage-300 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتمل</div>' : ''}
-                            ${status === 'locked' ? '<div class="text-[11px] font-bold text-[#8c816d] dark:text-sage-400 flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> مقفل</div>' : ''}
-                        </div>
-                    `;
-                }
-
-                nodeWrap.innerHTML = l.labelSide === 'right'
-                    ? `${labelHtml}${nodeBtn}`
-                    : `${nodeBtn}${labelHtml}`;
-
-                if (l.labelSide === 'right') {
-                    nodeWrap.style.transform = 'translateX(-62%)';
-                }
+                nodeWrap.innerHTML = l.labelSide === 'right' ? `${labelHtml}${nodeBtn}` : `${nodeBtn}${labelHtml}`;
                 container.appendChild(nodeWrap);
             });
             saveState();
         }
 
         /* ==========================================
-           4. عرض محتوى الدرس + النطق الصوتي
+           4. نظام دراسة الدرس كلمة بكلمة (Duolingo Style)
         =========================================== */
+        let activeLessonWords = [];
+        let activeLessonNum = null;
+        let activeWordIdx = 0;
+
         function speakText(text) {
             if (!('speechSynthesis' in window) || !text) return;
             try {
@@ -495,67 +430,84 @@
             } catch (e) {}
         }
 
-        function openLessonModal(num, status) {
+        function startLessonStepByStep(num, status) {
             if (status === 'locked') {
                 showModal(`الدرس ${num} مقفل`, 'أكمل الدرس الحالي أولاً لفتح هذا الدرس.');
                 return;
             }
             const langData = CURRICULUM_DATA[currentLang] || CURRICULUM_DATA.de;
-            const lesson = langData.lessons.find(l => l.num === num);
-            if (!lesson) {
-                showModal(`الدرس ${num}`, 'قريباً سيتم إضافة كلمات هذا الدرس.');
-                return;
-            }
-
-            const isDone = userState.completed.includes(num);
-            const wordsHtml = lesson.words.map(w => {
-                const fullWord = (w.article ? w.article + ' ' : '') + w.word;
-                const safeWord = fullWord.replace(/'/g, "\\'");
-                const safeEx = w.ex.replace(/'/g, "\\'");
-                return `
-                    <div class="p-3 rounded-2xl bg-sage-50 dark:bg-sage-800/50 border border-sage-100 dark:border-sage-700/40 text-right">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <span class="font-extrabold text-sm text-sage-800 dark:text-white latin-text">${w.article ? `<span class="text-sage-600 dark:text-sage-300">${w.article}</span> ` : ''}${w.word}</span>
-                                <span class="text-[11px] text-sage-500 mr-1">${w.phonetic}</span>
-                            </div>
-                            <button onclick="speakText('${safeWord}')" class="w-8 h-8 rounded-xl bg-white dark:bg-[#1a211e] text-sage-600 dark:text-sage-300 flex items-center justify-center shadow-sm">
-                                <i class="fa-solid fa-volume-high text-xs"></i>
-                            </button>
-                        </div>
-                        <div class="text-xs font-bold text-sage-700 dark:text-sage-200 mt-1">${w.ar}</div>
-                        <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-sage-200/60 dark:border-sage-700/40">
-                            <span class="text-xs text-sage-600 dark:text-sage-300 latin-text text-left">${w.ex}</span>
-                            <button onclick="speakText('${safeEx}')" class="text-[11px] font-bold text-sage-600 dark:text-sage-300 shrink-0"><i class="fa-solid fa-play ml-1"></i>جملة</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            const bodyEl = document.getElementById('modal-body');
-            document.getElementById('modal-title').innerText = `الدرس ${num}: ${lesson.title}`;
-            bodyEl.innerHTML = `
-                <div class="text-xs bg-[#f2ebe1] dark:bg-[#332c24] text-[#6b4f2e] dark:text-[#e5c9a3] p-3 rounded-xl mb-3 leading-relaxed">
-                    <i class="fa-solid fa-lightbulb ml-1"></i> ${lesson.tip}
-                </div>
-                <div class="space-y-2.5 max-h-[45vh] overflow-y-auto pl-1 mb-4">
-                    ${wordsHtml}
-                </div>
-                <button onclick="toggleCompleteLesson(${num})" class="w-full py-3 rounded-xl font-extrabold text-sm ${isDone ? 'bg-sage-200 dark:bg-sage-700 text-sage-800 dark:text-white' : 'bg-sage-600 text-white'}">
-                    ${isDone ? '✓ الدرس مكتمل' : 'إتمام الدرس وفتح التالي (+25 XP)'}
-                </button>
-            `;
+            const lesson = langData.lessons.find(l => l.num === num) || langData.lessons[(num - 1) % langData.lessons.length];
+            activeLessonNum = num;
+            activeLessonWords = lesson.words;
+            activeWordIdx = 0;
+            renderCurrentStepCard(lesson.title, lesson.tip);
             document.getElementById('info-modal').classList.remove('hidden');
         }
 
-        function toggleCompleteLesson(num) {
-            if (!userState.completed.includes(num)) {
-                userState.completed.push(num);
-                userState.xp += 25;
+        function renderCurrentStepCard(title, tip) {
+            const w = activeLessonWords[activeWordIdx];
+            const total = activeLessonWords.length;
+            const pct = Math.round(((activeWordIdx + 1) / total) * 100);
+            const fullWord = (w.article ? w.article + ' ' : '') + w.word;
+            const safeWord = fullWord.replace(/'/g, "\\'");
+            const safeEx = w.ex.replace(/'/g, "\\'");
+
+            document.getElementById('modal-title').innerText = `الدرس ${activeLessonNum}: ${title}`;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="mb-4">
+                    <div class="flex justify-between text-[11px] font-bold text-sage-500 mb-1">
+                        <span>كلمة ${activeWordIdx + 1} من ${total}</span>
+                        <span>${pct}%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-sage-100 dark:bg-sage-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-3xl bg-sage-50 dark:bg-sage-800/60 border border-sage-200/70 dark:border-sage-700/50 text-center mb-4">
+                    <div class="text-2xl font-extrabold text-sage-800 dark:text-white latin-text mb-1">
+                        ${w.article ? `<span class="text-sage-600 dark:text-sage-300">${w.article}</span> ` : ''}${w.word}
+                    </div>
+                    <div class="text-xs text-sage-500 mb-3">${w.phonetic}</div>
+                    <button onclick="speakText('${safeWord}')" class="px-4 py-2 rounded-full bg-white dark:bg-[#1a211e] text-sage-700 dark:text-sage-200 text-xs font-extrabold shadow-sm mb-4">
+                        <i class="fa-solid fa-volume-high ml-1"></i> استمع للكلمة
+                    </button>
+                    <div class="text-xl font-extrabold text-sage-700 dark:text-sage-100 border-t border-sage-200/70 dark:border-sage-700/40 pt-3">
+                        ${w.ar}
+                    </div>
+                    <div class="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-[#1a211e]/70 flex items-center justify-between gap-2 text-left">
+                        <span class="text-xs font-bold text-sage-700 dark:text-sage-200 latin-text">${w.ex}</span>
+                        <button onclick="speakText('${safeEx}')" class="w-8 h-8 rounded-xl bg-sage-100 dark:bg-sage-800 text-sage-700 dark:text-sage-200 shrink-0"><i class="fa-solid fa-play text-[10px]"></i></button>
+                    </div>
+                </div>
+
+                <button onclick="nextLessonStep('${title.replace(/'/g, "\\'")}', '${tip.replace(/'/g, "\\'")}')" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-sm">
+                    ${activeWordIdx + 1 < total ? 'التالي ←' : 'إتمام الدرس وفتح التالي (+25 XP) ✓'}
+                </button>
+            `;
+        }
+
+        function nextLessonStep(title, tip) {
+            if (activeWordIdx + 1 < activeLessonWords.length) {
+                activeWordIdx++;
+                renderCurrentStepCard(title, tip);
+            } else {
+                if (!userState.completed.includes(activeLessonNum)) {
+                    userState.completed.push(activeLessonNum);
+                    userState.xp += 25;
+                }
+                saveState();
+                renderRoadmap();
+                closeModal();
             }
-            saveState();
-            renderRoadmap();
-            closeModal();
+        }
+
+        function openExamModal(status) {
+            if (status === 'locked') {
+                showModal('الامتحان النهائي مقفل', `أكمل جميع الـ 30 درساً أولاً (${userState.completed.length} / 30).`);
+                return;
+            }
+            showModal('الامتحان النهائي 🎉', 'مبروك! أكملت كل الدروس الـ 30. يمكنك الآن بدء امتحان المستوى النهائي (+100 XP).');
         }
 
         /* ==========================================
@@ -565,11 +517,9 @@
             ['lessons', 'stories', 'progress'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById(`nav-${t}`);
-                if (t === tab) {
-                    btn.className = 'flex flex-col items-center justify-center gap-1 text-sage-700 dark:text-sage-200 bg-sage-100/70 dark:bg-sage-800/60 transition';
-                } else {
-                    btn.className = 'flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition';
-                }
+                btn.className = t === tab
+                    ? 'flex flex-col items-center justify-center gap-1 text-sage-700 dark:text-sage-200 bg-sage-100/70 dark:bg-sage-800/60 transition'
+                    : 'flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition';
             });
         }
 
@@ -579,50 +529,31 @@
         }
         document.addEventListener('click', () => document.getElementById('top-menu').classList.add('hidden'));
 
-        function openModal(type) {
+        function openMenuInfo(type) {
             document.getElementById('top-menu').classList.add('hidden');
             if (type === 'lang') {
                 document.getElementById('modal-title').innerText = 'اختر لغة التعلم';
                 document.getElementById('modal-body').innerHTML = `
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="setLang('de')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='de' ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 dark:bg-sage-800'}">🇩🇪 الألمانية</button>
-                        <button onclick="setLang('en')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='en' ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 dark:bg-sage-800'}">🇬🇧 الإنجليزية</button>
-                    </div>
-                `;
+                        <button onclick="setLang('de')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='de' ? 'bg-sage-600 text-white' : 'bg-sage-50 dark:bg-sage-800'}">🇩🇪 الألمانية</button>
+                        <button onclick="setLang('en')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='en' ? 'bg-sage-600 text-white' : 'bg-sage-50 dark:bg-sage-800'}">🇬🇧 الإنجليزية</button>
+                    </div>`;
                 document.getElementById('info-modal').classList.remove('hidden');
                 return;
             }
-            const map = {
-                profile: ['الملف الشخصي', 'يمكنك تعديل اسمك ومشاركة رابط التقدم مع أصدقائك من هنا.'],
-                voice: ['ضبط الصوت', 'اختر صوت ذكر أو أنثى وشخصية القراءة المفضلة لديك.']
-            };
-            showModal(map[type][0], map[type][1]);
+            showModal(type === 'profile' ? 'الملف الشخصي' : 'ضبط الصوت', 'سيتم تفعيل هذه الإعدادات في الخطوة القادمة.');
         }
 
-        function setLang(code) {
-            currentLang = code;
-            saveState();
-            renderRoadmap();
-            closeModal();
-        }
-
+        function setLang(code) { currentLang = code; saveState(); renderRoadmap(); closeModal(); }
         function showModal(title, body) {
             document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-body').innerHTML = `<p>${body}</p>`;
+            document.getElementById('modal-body').innerHTML = `<p class="mb-4">${body}</p><button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm">إغلاق</button>`;
             document.getElementById('info-modal').classList.remove('hidden');
         }
-        function closeModal() {
-            document.getElementById('info-modal').classList.add('hidden');
-        }
-
-        document.getElementById('theme-btn').addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-        });
+        function closeModal() { document.getElementById('info-modal').classList.add('hidden'); }
+        document.getElementById('theme-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
 
         renderRoadmap();
     </script>
-</body>
-</html>
-
 </body>
 </html>
