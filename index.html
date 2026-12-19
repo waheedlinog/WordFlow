@@ -282,14 +282,193 @@
         </div>
     </div>
 
-    <script>
-        .status === 'done' ? '<div class="text-[11px] font-bold text-sage-600 dark:text-sage-300 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتمل</div>' : ''}
-                            ${l.sub ? `<div class="text-[11px] font-bold text-[#8c816d] dark:text-sage-400 flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> ${l.sub}</div>` : ''}
+        <script>
+        /* ==========================================
+           1. بيانات الدروس الفعلية (CURRICULUM_DATA)
+        =========================================== */
+        const STORAGE_KEY = 'wordflow_roadmap_v1';
+        let userState = loadState();
+        let currentLang = userState.targetLang || 'de';
+
+        const CURRICULUM_DATA = {
+            de: {
+                speechLang: 'de-DE', nameAr: 'الألمانية', dir: 'ltr',
+                lessons: [
+                    {
+                        num: 1, title: 'التحيات والتعارف', tip: 'احفظ الاسم مع أداته: der (مذكر)، die (مؤنث)، das (محايد).',
+                        words: [
+                            { word: 'Guten Morgen', article: '', phonetic: '[guːtn̩ mɔʁɡn̩]', ar: 'صباح الخير', ex: 'Guten Morgen, wie geht es Ihnen?' },
+                            { word: 'Entschuldigung', article: '', phonetic: '[ɛntˈʃʊldɪɡʊŋ]', ar: 'عفواً / المعذرة', ex: 'Entschuldigung, können Sie mir helfen?' },
+                            { word: 'Freund', article: 'der', phonetic: '[fʁɔɪ̯nt]', ar: 'الصديق', ex: 'Mein Freund wohnt in Berlin.' },
+                            { word: 'Sprache', article: 'die', phonetic: '[ˈʃpʁaːxə]', ar: 'اللغة', ex: 'Deutsch ist eine interessante Sprache.' }
+                        ]
+                    },
+                    {
+                        num: 2, title: 'في المطبخ والمطعم', tip: 'الأسماء في الألمانية تُكتب دائماً بحرف كبير في بدايتها.',
+                        words: [
+                            { word: 'Küche', article: 'die', phonetic: '[ˈkʏçə]', ar: 'المطبخ', ex: 'Die Küche ist heute sehr sauber.' },
+                            { word: 'Messer', article: 'das', phonetic: '[ˈmɛsɐ]', ar: 'السكين', ex: 'Das Messer liegt auf dem Tisch.' },
+                            { word: 'Gast', article: 'der', phonetic: '[ɡast]', ar: 'الضيف / الزبون', ex: 'Der Gast trinkt einen Kaffee.' },
+                            { word: 'Rechnung', article: 'die', phonetic: '[ˈʁɛçnʊŋ]', ar: 'الفاتورة', ex: 'Die Rechnung, bitte!' }
+                        ]
+                    },
+                    {
+                        num: 3, title: 'الطعام والمشروبات', tip: 'استخدم فعل trinken للشرب وفعل essen للأكل.',
+                        words: [
+                            { word: 'Wasser', article: 'das', phonetic: '[ˈvasɐ]', ar: 'الماء', ex: 'Ich trinke jeden Tag viel Wasser.' },
+                            { word: 'Brot', article: 'das', phonetic: '[bʁoːt]', ar: 'الخبز', ex: 'Das Brot schmeckt frisch und lecker.' },
+                            { word: 'Kaffee', article: 'der', phonetic: '[ˈkafe]', ar: 'القهوة', ex: 'Ich möchte eine Tasse Kaffee.' },
+                            { word: 'Zeit', article: 'die', phonetic: '[t͡saɪ̯t]', ar: 'الوقت', ex: 'Hast du heute etwas Zeit?' }
+                        ]
+                    },
+                    {
+                        num: 4, title: 'المواعيد والخبرة', tip: 'الفعل في الجملة الألمانية العادية يأتي دائماً في المركز الثاني.',
+                        words: [
+                            { word: 'Bahnhof', article: 'der', phonetic: '[ˈbaːnhoːf]', ar: 'محطة القطار', ex: 'Der Bahnhof ist nicht weit von hier.' },
+                            { word: 'Termin', article: 'der', phonetic: '[tɛʁˈmiːn]', ar: 'الموعد', ex: 'Ich habe morgen einen Termin.' },
+                            { word: 'Erfahrung', article: 'die', phonetic: '[ɛɐ̯ˈfaːʁʊŋ]', ar: 'الخبرة', ex: 'Ich habe drei Jahre Erfahrung.' },
+                            { word: 'vorbereiten', article: '', phonetic: '[ˈfoːɐ̯bəˌʁaɪ̯tn̩]', ar: 'يُحضّر', ex: 'Wir müssen das Essen vorbereiten.' }
+                        ]
+                    },
+                    {
+                        num: 5, title: 'التخطيط والقرارات', tip: 'بعد لأن (weil) ينتقل الفعل المُصرّف إلى نهاية الجملة.',
+                        words: [
+                            { word: 'entscheiden', article: '', phonetic: '[ɛntˈʃaɪ̯dn̩]', ar: 'يقرر', ex: 'Wir müssen uns heute entscheiden.' },
+                            { word: 'Erfolg', article: 'der', phonetic: '[ɛɐ̯ˈfɔlk]', ar: 'النجاح', ex: 'Ich wünsche dir viel Erfolg!' },
+                            { word: 'Lösung', article: 'die', phonetic: '[ˈløːzʊŋ]', ar: 'الحل', ex: 'Wir finden eine kluge Lösung.' }
+                        ]
+                    },
+                    {
+                        num: 6, title: 'العمل والمسؤولية', tip: 'احفظ الأفعال مع حروف الجر التي تأتي معها دائماً.',
+                        words: [
+                            { word: 'Verantwortung', article: 'die', phonetic: '[fɛɐ̯ˈʔantvɔʁtʊŋ]', ar: 'المسؤولية', ex: 'Jeder trägt Verantwortung.' },
+                            { word: 'unterstützen', article: '', phonetic: '[ˌʊntɐˈʃtʏt͡sn̩]', ar: 'يدعم / يساند', ex: 'Freunde unterstützen sich.' },
+                            { word: 'Gelegenheit', article: 'die', phonetic: '[ɡəˈleːɡn̩haɪ̯t]', ar: 'الفرصة', ex: 'Das ist eine gute Gelegenheit.' }
+                        ]
+                    },
+                    {
+                        num: 7, title: 'المراجعة والتقدم', tip: 'الاستمرار على خطوات يومية صغيرة هو أسرع طريق للإتقان.',
+                        words: [
+                            { word: 'Fortschritt', article: 'der', phonetic: '[ˈfɔʁtʃʁɪt]', ar: 'التقدم', ex: 'Man sieht deutlichen Fortschritt.' },
+                            { word: 'Gleichgewicht', article: 'das', phonetic: '[ˈɡlaɪ̯çɡəvɪçt]', ar: 'التوازن', ex: 'Gleichgewicht ist sehr wichtig.' },
+                            { word: 'zuverlässig', article: '', phonetic: '[ˈt͡suːfɛɐ̯ˌlɛsɪç]', ar: 'موثوق', ex: 'Ein zuverlässiger Kollege hilft immer.' }
+                        ]
+                    }
+                ]
+            },
+            en: {
+                speechLang: 'en-US', nameAr: 'الإنجليزية', dir: 'ltr',
+                lessons: [
+                    {
+                        num: 1, title: 'التحيات والتعارف', tip: 'استخدم المضارع البسيط للعادات اليومية.',
+                        words: [
+                            { word: 'Good morning', article: '', phonetic: '/ɡʊd ˈmɔːrnɪŋ/', ar: 'صباح الخير', ex: 'Good morning, how are you?' },
+                            { word: 'Excuse me', article: '', phonetic: '/ɪkˈskjuːz mi/', ar: 'عفواً / لو سمحت', ex: 'Excuse me, can you help me?' },
+                            { word: 'Friend', article: '', phonetic: '/frend/', ar: 'الصديق', ex: 'My friend and I practice daily.' }
+                        ]
+                    },
+                    {
+                        num: 2, title: 'في المطبخ والمطعم', tip: 'انتبه لنطق حرف k صامت في كلمة knife.',
+                        words: [
+                            { word: 'Kitchen', article: '', phonetic: '/ˈkɪtʃɪn/', ar: 'المطبخ', ex: 'The kitchen is clean and bright.' },
+                            { word: 'Knife', article: '', phonetic: '/naɪf/', ar: 'السكين', ex: 'Put the knife next to the plate.' },
+                            { word: 'Guest', article: '', phonetic: '/ɡest/', ar: 'الضيف', ex: 'Every guest feels welcome here.' }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        /* ==========================================
+           2. حفظ التقدم في الجهاز (localStorage)
+        =========================================== */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return { xp: 75, targetLang: 'de', completed: [1, 2, 3] };
+        }
+
+        function saveState() {
+            try {
+                userState.targetLang = currentLang;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+            } catch (e) {}
+            const xpEl = document.getElementById('xp-val');
+            if (xpEl) xpEl.innerText = userState.xp;
+        }
+
+        /* ==========================================
+           3. خريطة المسار التفاعلية (Roadmap)
+        =========================================== */
+        const NODE_POSITIONS = [
+            { num: 1, x: 24, y: 610, labelSide: 'right' },
+            { num: 2, x: 56, y: 515, labelSide: 'left'  },
+            { num: 3, x: 24, y: 425, labelSide: 'right' },
+            { num: 4, x: 42, y: 315, labelSide: 'left'  },
+            { num: 5, x: 24, y: 215, labelSide: 'right' },
+            { num: 6, x: 56, y: 120, labelSide: 'left'  },
+            { num: 7, x: 24, y: 30,  labelSide: 'right' }
+        ];
+
+        function getLessonStatus(num) {
+            if (userState.completed.includes(num)) return 'done';
+            const firstIncomplete = NODE_POSITIONS.find(p => !userState.completed.includes(p.num))?.num || 7;
+            if (num === firstIncomplete) return 'current';
+            return 'locked';
+        }
+
+        function renderRoadmap() {
+            const container = document.getElementById('roadmap-nodes');
+            if (!container) return;
+            container.innerHTML = '';
+
+            NODE_POSITIONS.forEach(l => {
+                const status = getLessonStatus(l.num);
+                const nodeWrap = document.createElement('div');
+                nodeWrap.className = 'absolute flex items-center gap-3';
+                nodeWrap.style.top = `${l.y}px`;
+                nodeWrap.style.left = `${l.x}%`;
+
+                let btnClass = 'node-locked text-[#7e7562] dark:text-sage-300';
+                let icon = '<i class="fa-solid fa-lock text-base"></i>';
+                if (status === 'done') {
+                    btnClass = 'node-done text-white';
+                    icon = '<i class="fa-solid fa-check text-xl"></i>';
+                } else if (status === 'current') {
+                    btnClass = 'node-current text-[#6e4c14]';
+                    icon = '<i class="fa-solid fa-person-hiking text-2xl"></i>';
+                }
+
+                const nodeBtn = `
+                    <button onclick="openLessonModal(${l.num}, '${status}')" class="w-16 h-12 rounded-full ${btnClass} flex items-center justify-center transition active:scale-95 shrink-0">
+                        ${icon}
+                    </button>
+                `;
+
+                const lessonObj = (CURRICULUM_DATA[currentLang]?.lessons || []).find(item => item.num === l.num);
+                const titleTxt = lessonObj ? lessonObj.title : `الدرس ${l.num}`;
+
+                let labelHtml = '';
+                if (status === 'current') {
+                    labelHtml = `
+                        <div class="current-card rounded-2xl p-3 min-w-[152px] text-right cursor-pointer" onclick="openLessonModal(${l.num}, '${status}')">
+                            <div class="text-sm font-extrabold text-sage-800 dark:text-white">الدرس ${l.num}</div>
+                            <div class="text-[11px] font-medium text-sage-600 dark:text-sage-300 mt-0.5">${titleTxt}</div>
+                            <div class="text-[10px] font-bold text-[#b88424] mt-1">أنت هنا • اضغط للبدء</div>
+                        </div>
+                    `;
+                } else {
+                    labelHtml = `
+                        <div class="text-right whitespace-nowrap cursor-pointer" onclick="openLessonModal(${l.num}, '${status}')">
+                            <div class="text-base font-extrabold text-sage-800 dark:text-white">الدرس ${l.num}</div>
+                            ${status === 'done' ? '<div class="text-[11px] font-bold text-sage-600 dark:text-sage-300 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتمل</div>' : ''}
+                            ${status === 'locked' ? '<div class="text-[11px] font-bold text-[#8c816d] dark:text-sage-400 flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> مقفل</div>' : ''}
                         </div>
                     `;
                 }
 
-                // Position label beside node
                 nodeWrap.innerHTML = l.labelSide === 'right'
                     ? `${labelHtml}${nodeBtn}`
                     : `${nodeBtn}${labelHtml}`;
@@ -299,18 +478,151 @@
                 }
                 container.appendChild(nodeWrap);
             });
+            saveState();
         }
 
-        function openLessonAlert(num, status) {
+        /* ==========================================
+           4. عرض محتوى الدرس + النطق الصوتي
+        =========================================== */
+        function speakText(text) {
+            if (!('speechSynthesis' in window) || !text) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = CURRICULUM_DATA[currentLang]?.speechLang || 'de-DE';
+                utter.rate = 0.9;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function openLessonModal(num, status) {
             if (status === 'locked') {
                 showModal(`الدرس ${num} مقفل`, 'أكمل الدرس الحالي أولاً لفتح هذا الدرس.');
-            } else {
-                showModal(`الدرس ${num}`, 'هنا ستظهر كلمات الدرس، الأمثلة الصوتية، ولعبة البطاقات.');
+                return;
             }
+            const langData = CURRICULUM_DATA[currentLang] || CURRICULUM_DATA.de;
+            const lesson = langData.lessons.find(l => l.num === num);
+            if (!lesson) {
+                showModal(`الدرس ${num}`, 'قريباً سيتم إضافة كلمات هذا الدرس.');
+                return;
+            }
+
+            const isDone = userState.completed.includes(num);
+            const wordsHtml = lesson.words.map(w => {
+                const fullWord = (w.article ? w.article + ' ' : '') + w.word;
+                const safeWord = fullWord.replace(/'/g, "\\'");
+                const safeEx = w.ex.replace(/'/g, "\\'");
+                return `
+                    <div class="p-3 rounded-2xl bg-sage-50 dark:bg-sage-800/50 border border-sage-100 dark:border-sage-700/40 text-right">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <span class="font-extrabold text-sm text-sage-800 dark:text-white latin-text">${w.article ? `<span class="text-sage-600 dark:text-sage-300">${w.article}</span> ` : ''}${w.word}</span>
+                                <span class="text-[11px] text-sage-500 mr-1">${w.phonetic}</span>
+                            </div>
+                            <button onclick="speakText('${safeWord}')" class="w-8 h-8 rounded-xl bg-white dark:bg-[#1a211e] text-sage-600 dark:text-sage-300 flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="text-xs font-bold text-sage-700 dark:text-sage-200 mt-1">${w.ar}</div>
+                        <div class="flex items-center justify-between gap-2 mt-2 pt-2 border-t border-sage-200/60 dark:border-sage-700/40">
+                            <span class="text-xs text-sage-600 dark:text-sage-300 latin-text text-left">${w.ex}</span>
+                            <button onclick="speakText('${safeEx}')" class="text-[11px] font-bold text-sage-600 dark:text-sage-300 shrink-0"><i class="fa-solid fa-play ml-1"></i>جملة</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const bodyEl = document.getElementById('modal-body');
+            document.getElementById('modal-title').innerText = `الدرس ${num}: ${lesson.title}`;
+            bodyEl.innerHTML = `
+                <div class="text-xs bg-[#f2ebe1] dark:bg-[#332c24] text-[#6b4f2e] dark:text-[#e5c9a3] p-3 rounded-xl mb-3 leading-relaxed">
+                    <i class="fa-solid fa-lightbulb ml-1"></i> ${lesson.tip}
+                </div>
+                <div class="space-y-2.5 max-h-[45vh] overflow-y-auto pl-1 mb-4">
+                    ${wordsHtml}
+                </div>
+                <button onclick="toggleCompleteLesson(${num})" class="w-full py-3 rounded-xl font-extrabold text-sm ${isDone ? 'bg-sage-200 dark:bg-sage-700 text-sage-800 dark:text-white' : 'bg-sage-600 text-white'}">
+                    ${isDone ? '✓ الدرس مكتمل' : 'إتمام الدرس وفتح التالي (+25 XP)'}
+                </button>
+            `;
+            document.getElementById('info-modal').classList.remove('hidden');
         }
 
+        function toggleCompleteLesson(num) {
+            if (!userState.completed.includes(num)) {
+                userState.completed.push(num);
+                userState.xp += 25;
+            }
+            saveState();
+            renderRoadmap();
+            closeModal();
+        }
+
+        /* ==========================================
+           5. التبويبات والقائمة العلوية
+        =========================================== */
         function switchTab(tab) {
-            ['lessons', 'stories', 'progress'].forEach(t => 
+            ['lessons', 'stories', 'progress'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`nav-${t}`);
+                if (t === tab) {
+                    btn.className = 'flex flex-col items-center justify-center gap-1 text-sage-700 dark:text-sage-200 bg-sage-100/70 dark:bg-sage-800/60 transition';
+                } else {
+                    btn.className = 'flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition';
+                }
+            });
+        }
+
+        function toggleTopMenu(e) {
+            if (e) e.stopPropagation();
+            document.getElementById('top-menu').classList.toggle('hidden');
+        }
+        document.addEventListener('click', () => document.getElementById('top-menu').classList.add('hidden'));
+
+        function openModal(type) {
+            document.getElementById('top-menu').classList.add('hidden');
+            if (type === 'lang') {
+                document.getElementById('modal-title').innerText = 'اختر لغة التعلم';
+                document.getElementById('modal-body').innerHTML = `
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="setLang('de')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='de' ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 dark:bg-sage-800'}">🇩🇪 الألمانية</button>
+                        <button onclick="setLang('en')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='en' ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 dark:bg-sage-800'}">🇬🇧 الإنجليزية</button>
+                    </div>
+                `;
+                document.getElementById('info-modal').classList.remove('hidden');
+                return;
+            }
+            const map = {
+                profile: ['الملف الشخصي', 'يمكنك تعديل اسمك ومشاركة رابط التقدم مع أصدقائك من هنا.'],
+                voice: ['ضبط الصوت', 'اختر صوت ذكر أو أنثى وشخصية القراءة المفضلة لديك.']
+            };
+            showModal(map[type][0], map[type][1]);
+        }
+
+        function setLang(code) {
+            currentLang = code;
+            saveState();
+            renderRoadmap();
+            closeModal();
+        }
+
+        function showModal(title, body) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = `<p>${body}</p>`;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        document.getElementById('theme-btn').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        renderRoadmap();
     </script>
+</body>
+</html>
+
 </body>
 </html>
