@@ -283,62 +283,7 @@
     </div>
 
     <script>
-        // Roadmap Data (matching screenshot layout)
-        const LESSONS = [
-            { num: 1, status: 'done',   x: 24, y: 610, labelSide: 'right' },
-            { num: 2, status: 'done',   x: 56, y: 515, labelSide: 'left'  },
-            { num: 3, status: 'done',   x: 24, y: 425, labelSide: 'right' },
-            { num: 4, status: 'current',x: 42, y: 315, labelSide: 'left', progress: 75 },
-            { num: 5, status: 'locked', x: 24, y: 215, labelSide: 'right', sub: 'الدرس التالي' },
-            { num: 6, status: 'locked', x: 56, y: 120, labelSide: 'left'  },
-            { num: 7, status: 'locked', x: 24, y: 30,  labelSide: 'right' },
-        ];
-
-        function renderRoadmap() {
-            const container = document.getElementById('roadmap-nodes');
-            container.innerHTML = '';
-
-            LESSONS.forEach(l => {
-                const nodeWrap = document.createElement('div');
-                nodeWrap.className = 'absolute flex items-center gap-3';
-                nodeWrap.style.top = `${l.y}px`;
-                nodeWrap.style.left = `${l.x}%`;
-
-                let btnClass = 'node-locked text-[#7e7562] dark:text-sage-300';
-                let icon = '<i class="fa-solid fa-lock text-base"></i>';
-                if (l.status === 'done') {
-                    btnClass = 'node-done text-white';
-                    icon = '<i class="fa-solid fa-check text-xl"></i>';
-                } else if (l.status === 'current') {
-                    btnClass = 'node-current text-[#6e4c14]';
-                    icon = '<i class="fa-solid fa-person-hiking text-2xl"></i>';
-                }
-
-                const nodeBtn = `
-                    <button onclick="openLessonAlert(${l.num}, '${l.status}')" class="w-16 h-12 rounded-full ${btnClass} flex items-center justify-center transition active:scale-95 shrink-0">
-                        ${icon}
-                    </button>
-                `;
-
-                let labelHtml = '';
-                if (l.status === 'current') {
-                    labelHtml = `
-                        <div class="current-card rounded-2xl p-3 min-w-[148px] text-right">
-                            <div class="text-sm font-extrabold text-sage-800 dark:text-white">الدرس ${l.num}</div>
-                            <div class="text-[11px] font-medium text-sage-600 dark:text-sage-300 mt-0.5">الدرس الحالي - أنت هنا</div>
-                            <div class="flex items-center gap-2 mt-2">
-                                <span class="text-[11px] font-bold text-sage-700 dark:text-sage-200">${l.progress}%</span>
-                                <div class="flex-1 h-2 bg-sage-200/80 dark:bg-sage-700 rounded-full overflow-hidden">
-                                    <div class="h-full bg-sage-600 rounded-full" style="width:${l.progress}%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    labelHtml = `
-                        <div class="text-right whitespace-nowrap">
-                            <div class="text-base font-extrabold text-sage-800 dark:text-white">الدرس ${l.num}</div>
-                            ${l.status === 'done' ? '<div class="text-[11px] font-bold text-sage-600 dark:text-sage-300 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتمل</div>' : ''}
+        .status === 'done' ? '<div class="text-[11px] font-bold text-sage-600 dark:text-sage-300 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> مكتمل</div>' : ''}
                             ${l.sub ? `<div class="text-[11px] font-bold text-[#8c816d] dark:text-sage-400 flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> ${l.sub}</div>` : ''}
                         </div>
                     `;
@@ -365,46 +310,7 @@
         }
 
         function switchTab(tab) {
-            ['lessons', 'stories', 'progress'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`nav-${t}`);
-                if (t === tab) {
-                    btn.className = 'flex flex-col items-center justify-center gap-1 text-sage-700 dark:text-sage-200 bg-sage-100/70 dark:bg-sage-800/60 transition';
-                } else {
-                    btn.className = 'flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition';
-                }
-            });
-        }
-
-        function toggleTopMenu(e) {
-            if (e) e.stopPropagation();
-            document.getElementById('top-menu').classList.toggle('hidden');
-        }
-        document.addEventListener('click', () => document.getElementById('top-menu').classList.add('hidden'));
-
-        function openModal(type) {
-            document.getElementById('top-menu').classList.add('hidden');
-            const map = {
-                profile: ['الملف الشخصي', 'يمكنك تعديل اسمك ومشاركة رابط التقدم مع أصدقائك من هنا.'],
-                lang: ['اللغات', 'اختر لغة التعلم (الألمانية، الإنجليزية، الإسبانية، العربية) واللغة الأم.'],
-                voice: ['ضبط الصوت', 'اختر صوت ذكر أو أنثى وشخصية القراءة المفضلة لديك.']
-            };
-            showModal(map[type][0], map[type][1]);
-        }
-        function showModal(title, body) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-body').innerText = body;
-            document.getElementById('info-modal').classList.remove('hidden');
-        }
-        function closeModal() {
-            document.getElementById('info-modal').classList.add('hidden');
-        }
-
-        document.getElementById('theme-btn').addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-        });
-
-        renderRoadmap();
+            ['lessons', 'stories', 'progress'].forEach(t => 
     </script>
 </body>
 </html>
