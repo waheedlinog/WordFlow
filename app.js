@@ -365,6 +365,41 @@ function showModal(title, body) {
 }
 function closeModal() { document.getElementById('info-modal').classList.add('hidden'); }
 document.getElementById('theme-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+/* ============================================================================
+   WordFlow - منع تكرار الكلمات تلقائياً عبر جميع الدروس والمستويات
+============================================================================ */
+function removeDuplicateWords(langCode) {
+    const langData = CURRICULUM_DATA?.[langCode];
+    if (!langData || !Array.isArray(langData.lessons)) return 0;
+
+    const seenWords = new Set();
+    let removedCount = 0;
+
+    langData.lessons.forEach(lesson => {
+        if (!Array.isArray(lesson.words)) return;
+        const uniqueWords = [];
+
+        lesson.words.forEach(item => {
+            const normalized = (item.word || '').trim().toLowerCase();
+            if (!normalized) return;
+
+            if (!seenWords.has(normalized)) {
+                seenWords.add(normalized);
+                uniqueWords.push(item);
+            } else {
+                removedCount++;
+            }
+        });
+
+        lesson.words = uniqueWords;
+    });
+
+    console.log(`[WordFlow - ${langCode}] الكلمات الفريدة: ${seenWords.size} | المكرر اللي اتشال: ${removedCount}`);
+    return seenWords.size;
+}
+
+// تنظيف التكرار تلقائياً لكل اللغات قبل رسم الخريطة
+['de', 'en', 'es'].forEach(code => removeDuplicateWords(code));
 
 renderRoadmap();
 renderStories();
