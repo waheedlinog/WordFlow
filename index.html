@@ -108,7 +108,7 @@
                     <div id="top-menu" class="hidden top-menu-dropdown absolute left-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#242d29] border border-[#e7e2d5] dark:border-sage-700/50 py-2 z-50 text-sm">
                         <button onclick="openMenuInfo('profile')" class="w-full text-right px-4 py-2.5 hover:bg-sage-50 dark:hover:bg-sage-800/60 flex flex-col">
                             <span class="font-bold text-sage-800 dark:text-white">• الملف الشخصي</span>
-                            <span class="text-[11px] text-sage-500 mr-3">(للأصدقاء والمشاركين)</span>
+                            <span class="text-[11px] text-sage-500 mr-3">(تعديل الاسم)</span>
                         </button>
                         <div class="mx-3 border-t border-sage-100 dark:border-sage-700/40"></div>
                         <button onclick="switchTab('progress'); toggleTopMenu();" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
@@ -141,7 +141,7 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="flex-1 w-full max-w-md mx-auto px-4 pt-2 pb-6">
 
-        <!-- 1. ROADMAP / LESSONS TAB (30 lessons + Final Exam) -->
+        <!-- 1. ROADMAP / LESSONS TAB -->
         <section id="tab-lessons" class="relative">
             <div class="text-center mt-2 mb-1 relative z-10">
                 <div class="inline-flex flex-col items-center">
@@ -166,14 +166,7 @@
             <h2 class="text-xl font-extrabold text-sage-800 dark:text-white flex items-center gap-2">
                 <i class="fa-solid fa-book-open text-sage-600"></i> مكتبة القصص
             </h2>
-            <div class="bg-white dark:bg-[#242d29] p-4 rounded-2xl border border-[#e6e0d2] dark:border-sage-700/40 shadow-sm">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-[#f2ebe1] text-[#8a6532]">A1</span>
-                    <span class="text-xs text-sage-500">3 دقائق</span>
-                </div>
-                <h3 class="font-extrabold text-base text-sage-800 dark:text-white latin-text text-left mt-1">Ein ruhiger Morgen im Café</h3>
-                <p class="text-xs text-sage-600 dark:text-sage-300 mt-0.5">صباح هادئ في المقهى • مع الاسكربت والترجمة الصوتية</p>
-            </div>
+            <div id="stories-list" class="space-y-3"></div>
         </section>
 
         <!-- 3. PROGRESS & PARTICIPANTS TAB -->
@@ -185,7 +178,7 @@
                 <div class="flex items-center justify-between p-3 rounded-2xl bg-sage-50 dark:bg-sage-800/50">
                     <div class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-full bg-[#e0ab43] text-white font-extrabold flex items-center justify-center text-sm">1</span>
-                        <span class="font-extrabold text-sage-800 dark:text-white">أنت (وحيد)</span>
+                        <span id="progress-username" class="font-extrabold text-sage-800 dark:text-white">أنت (وحيد)</span>
                     </div>
                     <span class="font-extrabold text-sage-600 dark:text-sage-300" id="progress-xp">75 XP</span>
                 </div>
@@ -211,7 +204,7 @@
         </div>
     </nav>
 
-    <!-- ================= MODAL (Bottom Sheet for Lessons / Exam / Info) ================= -->
+    <!-- ================= MODAL ================= -->
     <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end justify-center p-0" onclick="if(event.target===this) closeModal()">
         <div class="w-full max-w-md bg-white dark:bg-[#242d29] rounded-t-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
             <div class="w-12 h-1.5 bg-sage-200 dark:bg-sage-700 rounded-full mx-auto mb-3"></div>
@@ -220,433 +213,10 @@
         </div>
     </div>
 
-    <script>
-        /* ==========================================
-           1. بيانات الدروس الموسعة (مفرد + جمع + شرح + 3 أمثلة)
-        =========================================== */
-        const STORAGE_KEY = 'wordflow_roadmap_v3';
-        let userState = loadState();
-        let currentLang = userState.targetLang || 'de';
-
-        const CURRICULUM_DATA = {
-            de: {
-                speechLang: 'de-DE', nameAr: 'الألمانية',
-                lessons: [
-                    {
-                        num: 1, title: 'في المطبخ والمطعم', tip: 'في الألمانية تُجمع الأسماء بطرق مختلفة، وأداة الجمع دائماً die.',
-                        words: [
-                            {
-                                article: 'die', word: 'Küche', plural: 'die Küchen', phonetic: '[ˈkʏçə]', ar: 'المطبخ',
-                                note: 'تُستخدم للمطبخ المنزلي أو مطبخ المطعم، وتُستخدم أيضاً بمعنى أسلوب الطبخ (مثل: die italienische Küche).',
-                                examples: [
-                                    { text: 'Die Küche ist heute sehr sauber.', ar: 'المطبخ نظيف جداً اليوم.' },
-                                    { text: 'Ich arbeite in einer großen Küche.', ar: 'أنا أعمل في مطبخ كبير.' },
-                                    { text: 'Die italienische Küche schmeckt wunderbar.', ar: 'المطبخ الإيطالي طعمه رائع.' }
-                                ]
-                            },
-                            {
-                                article: 'das', word: 'Messer', plural: 'die Messer', phonetic: '[ˈmɛsɐ]', ar: 'السكين',
-                                note: 'كلمة Messer لا يتغير شكلها في الجمع، يتغير فقط الأداة من das إلى die.',
-                                examples: [
-                                    { text: 'Das Messer liegt auf dem Tisch.', ar: 'السكين موضوع على الطاولة.' },
-                                    { text: 'Dieses Messer ist sehr scharf.', ar: 'هذه السكين حادة جداً.' },
-                                    { text: 'Die Messer sind schon sauber.', ar: 'السكاكين نظيفة بالفعل.' }
-                                ]
-                            },
-                            {
-                                article: 'der', word: 'Gast', plural: 'die Gäste', phonetic: '[ɡast]', ar: 'الضيف / الزبون',
-                                note: 'عند الجمع يضاف حرف e ويتحول حرف a إلى ä (Umlaut).',
-                                examples: [
-                                    { text: 'Der Gast trinkt eine Tasse Kaffee.', ar: 'الضيف يشرب فنجان قهوة.' },
-                                    { text: 'Heute kommen viele Gäste ins Restaurant.', ar: 'اليوم يأتي العديد من الضيوف إلى المطعم.' },
-                                    { text: 'Der Gast ist sehr zufrieden mit dem Essen.', ar: 'الضيف راضٍ جداً عن الطعام.' }
-                                ]
-                            },
-                            {
-                                article: 'die', word: 'Rechnung', plural: 'die Rechnungen', phonetic: '[ˈʁɛçnʊŋ]', ar: 'الفاتورة',
-                                note: 'الأسماء التي تنتهي بـ -ung دائماً مؤنثة (die) وتُجمع بإضافة -en.',
-                                examples: [
-                                    { text: 'Die Rechnung, bitte!', ar: 'الفاتورة من فضلك!' },
-                                    { text: 'Kann ich die Rechnung mit Karte bezahlen?', ar: 'هل يمكنني دفع الفاتورة بالبطاقة؟' },
-                                    { text: 'Ich habe die Rechnungen schon geprüft.', ar: 'لقد راجعت الفواتير بالفعل.' }
-                                ]
-                            },
-                            {
-                                article: 'der', word: 'Teller', plural: 'die Teller', phonetic: '[ˈtɛlɐ]', ar: 'الطبق',
-                                note: 'لا يتغير شكل الكلمة في الجمع، الأداة فقط تصبح die.',
-                                examples: [
-                                    { text: 'Der Teller ist sehr heiß.', ar: 'الطبق ساخن جداً.' },
-                                    { text: 'Bitte bring drei saubere Teller.', ar: 'من فضلك أحضر ثلاثة أطباق نظيفة.' },
-                                    { text: 'Die Suppe ist schon auf dem Teller.', ar: 'الشوربة أصبحت في الطبق بالفعل.' }
-                                ]
-                            },
-                            {
-                                article: 'die', word: 'Gabel', plural: 'die Gabeln', phonetic: '[ˈɡaːbl̩]', ar: 'الشوكة',
-                                note: 'تُجمع بإضافة حرف n فقط في النهاية.',
-                                examples: [
-                                    { text: 'Wo ist meine Gabel?', ar: 'أين شوكتي؟' },
-                                    { text: 'Ich brauche ein Messer und eine Gabel.', ar: 'أحتاج سكيناً وشوكة.' },
-                                    { text: 'Die Gabeln liegen in der Schublade.', ar: 'الشوك موجودة في الدرج.' }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        num: 2, title: 'الطعام والمشروبات', tip: 'احفظ الأسماء التي ليس لها جمع عادةً مثل الماء والحليب.',
-                        words: [
-                            {
-                                article: 'das', word: 'Wasser', plural: 'die Wässer (نادر)', phonetic: '[ˈvasɐ]', ar: 'الماء',
-                                note: 'كلمة Wasser تُستخدم عادةً بالمفرد كاسم غير معدود.',
-                                examples: [
-                                    { text: 'Ich trinke jeden Tag viel Wasser.', ar: 'أشرب الكثير من الماء كل يوم.' },
-                                    { text: 'Ein Glas kaltes Wasser, bitte.', ar: 'كوب ماء بارد من فضلك.' },
-                                    { text: 'Das Wasser kocht schon.', ar: 'الماء يغلي بالفعل.' }
-                                ]
-                            },
-                            {
-                                article: 'das', word: 'Brot', plural: 'die Brote', phonetic: '[bʁoːt]', ar: 'الخبز',
-                                note: 'تُجمع بإضافة -e عندما نقصد أنواع أو أرغفة خبز متعددة.',
-                                examples: [
-                                    { text: 'Das Brot schmeckt frisch und lecker.', ar: 'الخبز طعمه طازج ولذيذ.' },
-                                    { text: 'Wir kaufen zwei Brote beim Bäcker.', ar: 'نشتري رغيفين خبز من المخبز.' },
-                                    { text: 'Möchtest du Brot mit Käse?', ar: 'هل تريد خبزاً بالجبن؟' }
-                                ]
-                            },
-                            {
-                                article: 'der', word: 'Kaffee', plural: 'die Kaffees', phonetic: '[ˈkafe]', ar: 'القهوة',
-                                note: 'عند طلب أكثر من فنجان قهوة نستخدم الجمع die Kaffees.',
-                                examples: [
-                                    { text: 'Ich trinke morgens gern einen Kaffee.', ar: 'أحب شرب قهوة في الصباح.' },
-                                    { text: 'Der Kaffee ist heute sehr stark.', ar: 'القهوة اليوم قوية جداً.' },
-                                    { text: 'Zwei Kaffees, bitte!', ar: 'فنجانان من القهوة من فضلك!' }
-                                ]
-                            }
-                        ]
-                    }
-                ]
-            },
-            en: {
-                speechLang: 'en-US', nameAr: 'الإنجليزية',
-                lessons: [
-                    {
-                        num: 1, title: 'في المطبخ والمطعم', tip: 'في الإنجليزية معظم الأسماء تُجمع بإضافة s أو es.',
-                        words: [
-                            {
-                                article: '', word: 'Kitchen', plural: 'Kitchens', phonetic: '/ˈkɪtʃɪn/', ar: 'المطبخ',
-                                note: 'تُستخدم لمكان الطبخ في المنزل أو المطعم.',
-                                examples: [
-                                    { text: 'The kitchen is very clean today.', ar: 'المطبخ نظيف جداً اليوم.' },
-                                    { text: 'I work in a busy Italian kitchen.', ar: 'أعمل في مطبخ إيطالي مزدحم.' },
-                                    { text: 'Most modern kitchens have good lighting.', ar: 'معظم المطابخ الحديثة بها إضاءة جيدة.' }
-                                ]
-                            },
-                            {
-                                article: '', word: 'Knife', plural: 'Knives', phonetic: '/naɪf/', ar: 'السكين',
-                                note: 'حرف k صامت، وعند الجمع تتحول fe إلى ves.',
-                                examples: [
-                                    { text: 'Please put the knife next to the plate.', ar: 'من فضلك ضع السكين بجانب الطبق.' },
-                                    { text: 'This chef knife is very sharp.', ar: 'سكين الشيف هذه حادة جداً.' },
-                                    { text: 'Wash all the knives carefully.', ar: 'اغسل جميع السكاكين بحذر.' }
-                                ]
-                            }
-                        ]
-                    }
-                ]
-            }
-        };
-
-        /* ==========================================
-           2. حفظ التقدم في الجهاز (localStorage)
-        =========================================== */
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (e) {}
-            return { xp: 75, targetLang: 'de', completed: [] };
-        }
-
-        function saveState() {
-            try {
-                userState.targetLang = currentLang;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
-            } catch (e) {}
-            const xpEl = document.getElementById('xp-val');
-            if (xpEl) xpEl.innerText = userState.xp;
-            const progXp = document.getElementById('progress-xp');
-            if (progXp) progXp.innerText = `${userState.xp} XP`;
-        }
-
-        /* ==========================================
-           3. خريطة المسار التفاعلية (30 درس + امتحان)
-        =========================================== */
-        const TOTAL_LESSONS = 30;
-
-        function generateNodePositions() {
-            const positions = [];
-            const stepY = 92;
-            const totalHeight = (TOTAL_LESSONS + 1) * stepY + 120;
-
-            for (let i = 1; i <= TOTAL_LESSONS; i++) {
-                const wave = Math.sin(i * 0.85);
-                const xPercent = 50 + Math.round(wave * 24);
-                const yPos = totalHeight - (i * stepY) - 60;
-                positions.push({
-                    num: i,
-                    type: 'lesson',
-                    x: xPercent,
-                    y: yPos,
-                    labelSide: xPercent >= 50 ? 'left' : 'right'
-                });
-            }
-
-            positions.push({ num: 'exam', type: 'exam', x: 50, y: 40, labelSide: 'left' });
-            return { positions, totalHeight };
-        }
-
-        function getLessonStatus(num) {
-            if (num === 'exam') {
-                return userState.completed.length >= TOTAL_LESSONS ? 'current' : 'locked';
-            }
-            if (userState.completed.includes(num)) return 'done';
-            let firstIncomplete = TOTAL_LESSONS + 1;
-            for (let i = 1; i <= TOTAL_LESSONS; i++) {
-                if (!userState.completed.includes(i)) {
-                    firstIncomplete = i;
-                    break;
-                }
-            }
-            if (num === firstIncomplete) return 'current';
-            return 'locked';
-        }
-
-        function renderRoadmap() {
-            const container = document.getElementById('roadmap-nodes');
-            const wrapper = document.getElementById('roadmap-container');
-            if (!container || !wrapper) return;
-
-            const { positions, totalHeight } = generateNodePositions();
-            wrapper.style.height = `${totalHeight}px`;
-            container.innerHTML = '';
-
-            const svg = wrapper.querySelector('svg');
-            if (svg) {
-                svg.setAttribute('viewBox', `0 0 360 ${totalHeight}`);
-                const pts = positions.map(p => ({ x: (p.x / 100) * 360, y: p.y + 24 }));
-                let dPath = `M ${pts[0].x} ${pts[0].y}`;
-                for (let i = 1; i < pts.length; i++) {
-                    const prev = pts[i - 1];
-                    const curr = pts[i];
-                    const midY = (prev.y + curr.y) / 2;
-                    dPath += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
-                }
-                svg.innerHTML = `
-                    <path d="${dPath}" fill="none" stroke="#e4dac2" stroke-width="28" stroke-linecap="round" class="dark:opacity-25"/>
-                    <path d="${dPath}" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round" class="opacity-80 dark:opacity-20"/>
-                `;
-            }
-
-            positions.forEach(l => {
-                const status = getLessonStatus(l.num);
-                const nodeWrap = document.createElement('div');
-                nodeWrap.className = 'absolute flex items-center gap-3 -translate-x-1/2';
-                nodeWrap.style.top = `${l.y}px`;
-                nodeWrap.style.left = `${l.x}%`;
-
-                let btnClass = 'node-locked text-[#7e7562] dark:text-sage-300';
-                let icon = l.type === 'exam' ? '<i class="fa-solid fa-graduation-cap text-xl"></i>' : '<i class="fa-solid fa-lock text-sm"></i>';
-
-                if (status === 'done') {
-                    btnClass = 'node-done text-white';
-                    icon = '<i class="fa-solid fa-check text-lg"></i>';
-                } else if (status === 'current') {
-                    btnClass = 'node-current text-[#6e4c14]';
-                    icon = l.type === 'exam' ? '<i class="fa-solid fa-trophy text-xl"></i>' : '<i class="fa-solid fa-person-hiking text-xl"></i>';
-                }
-
-                const clickFn = l.type === 'exam' ? `openExamModal('${status}')` : `startLessonStepByStep(${l.num}, '${status}')`;
-                const nodeBtn = `<button onclick="${clickFn}" class="w-14 h-11 rounded-full ${btnClass} flex items-center justify-center transition active:scale-95 shrink-0">${icon}</button>`;
-
-                const labelText = l.type === 'exam' ? 'الامتحان النهائي' : `الدرس ${l.num}`;
-                const statusText = status === 'done' ? 'مكتمل ✓' : (status === 'current' ? 'أنت هنا' : 'مقفل');
-                const labelHtml = `
-                    <div class="text-right whitespace-nowrap cursor-pointer bg-white/85 dark:bg-[#242d29]/85 px-2.5 py-1 rounded-xl border border-[#e7e2d5] dark:border-sage-700/40" onclick="${clickFn}">
-                        <div class="text-xs font-extrabold text-sage-800 dark:text-white">${labelText}</div>
-                        <div class="text-[10px] font-bold ${status === 'done' ? 'text-sage-600' : status === 'current' ? 'text-[#b88424]' : 'text-sage-400'}">${statusText}</div>
-                    </div>
-                `;
-
-                nodeWrap.innerHTML = l.labelSide === 'right' ? `${labelHtml}${nodeBtn}` : `${nodeBtn}${labelHtml}`;
-                container.appendChild(nodeWrap);
-            });
-            saveState();
-        }
-
-        /* ==========================================
-           4. نظام دراسة الدرس كلمة بكلمة (مفرد + جمع + شرح + 3 أمثلة)
-        =========================================== */
-        let activeLessonWords = [];
-        let activeLessonNum = null;
-        let activeWordIdx = 0;
-
-        function speakText(text) {
-            if (!('speechSynthesis' in window) || !text) return;
-            try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = CURRICULUM_DATA[currentLang]?.speechLang || 'de-DE';
-                utter.rate = 0.9;
-                window.speechSynthesis.speak(utter);
-            } catch (e) {}
-        }
-
-        function startLessonStepByStep(num, status) {
-            if (status === 'locked') {
-                showModal(`الدرس ${num} مقفل`, 'أكمل الدرس الحالي أولاً لفتح هذا الدرس.');
-                return;
-            }
-            const langData = CURRICULUM_DATA[currentLang] || CURRICULUM_DATA.de;
-            const lesson = langData.lessons.find(l => l.num === num) || langData.lessons[(num - 1) % langData.lessons.length];
-            activeLessonNum = num;
-            activeLessonWords = lesson.words;
-            activeWordIdx = 0;
-            renderCurrentStepCard(lesson.title, lesson.tip);
-            document.getElementById('info-modal').classList.remove('hidden');
-        }
-
-        function renderCurrentStepCard(title, tip) {
-            const w = activeLessonWords[activeWordIdx];
-            const total = activeLessonWords.length;
-            const pct = Math.round(((activeWordIdx + 1) / total) * 100);
-            const fullWord = (w.article ? w.article + ' ' : '') + w.word;
-            const safeWord = fullWord.replace(/'/g, "\\'");
-
-            const exList = w.examples ? w.examples : (w.ex ? [{ text: w.ex, ar: '' }] : []);
-            const examplesHtml = exList.map((ex, i) => {
-                const safeEx = ex.text.replace(/'/g, "\\'");
-                return `
-                    <div class="p-2.5 rounded-2xl bg-white/90 dark:bg-[#1a211e]/80 flex items-start justify-between gap-2 text-right border border-sage-100 dark:border-sage-700/40">
-                        <div class="flex-1">
-                            <div class="text-xs font-bold text-sage-800 dark:text-sage-100 latin-text text-left">${i + 1}. ${ex.text}</div>
-                            ${ex.ar ? `<div class="text-[11px] text-sage-500 dark:text-sage-300 mt-1">${ex.ar}</div>` : ''}
-                        </div>
-                        <button onclick="speakText('${safeEx}')" class="w-8 h-8 rounded-xl bg-sage-100 dark:bg-sage-800 text-sage-700 dark:text-sage-200 shrink-0 flex items-center justify-center">
-                            <i class="fa-solid fa-play text-[10px]"></i>
-                        </button>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('modal-title').innerText = `الدرس ${activeLessonNum}: ${title}`;
-            document.getElementById('modal-body').innerHTML = `
-                <div class="mb-3">
-                    <div class="flex justify-between text-[11px] font-bold text-sage-500 mb-1">
-                        <span>كلمة ${activeWordIdx + 1} من ${total}</span>
-                        <span>${pct}%</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-sage-100 dark:bg-sage-800 rounded-full overflow-hidden">
-                        <div class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
-                    </div>
-                </div>
-
-                <div class="p-4 rounded-3xl bg-sage-50 dark:bg-sage-800/60 border border-sage-200/70 dark:border-sage-700/50 text-center mb-4 space-y-3">
-                    <div>
-                        <div class="text-2xl font-extrabold text-sage-800 dark:text-white latin-text">
-                            ${w.article ? `<span class="text-sage-600 dark:text-sage-300">${w.article}</span> ` : ''}${w.word}
-                        </div>
-                        <div class="text-xs text-sage-500 mt-0.5">${w.phonetic || ''}</div>
-                        ${w.plural ? `<div class="inline-block mt-2 px-3 py-1 rounded-full bg-white dark:bg-[#1a211e] text-[11px] font-bold text-sage-700 dark:text-sage-200 border border-sage-200/70 dark:border-sage-700/50 latin-text">الجمع: ${w.plural}</div>` : ''}
-                    </div>
-
-                    <button onclick="speakText('${safeWord}')" class="px-4 py-1.5 rounded-full bg-white dark:bg-[#1a211e] text-sage-700 dark:text-sage-200 text-xs font-extrabold shadow-sm">
-                        <i class="fa-solid fa-volume-high ml-1"></i> استمع للكلمة
-                    </button>
-
-                    <div class="text-lg font-extrabold text-sage-700 dark:text-sage-100 border-t border-sage-200/70 dark:border-sage-700/40 pt-2">
-                        ${w.ar}
-                    </div>
-
-                    ${w.note ? `<div class="text-[11px] bg-[#f2ebe1] dark:bg-[#332c24] text-[#6b4f2e] dark:text-[#e5c9a3] p-2.5 rounded-xl text-right leading-relaxed"><i class="fa-solid fa-lightbulb ml-1"></i> ${w.note}</div>` : ''}
-
-                    <div class="space-y-2 text-right">
-                        <div class="text-[11px] font-extrabold text-sage-600 dark:text-sage-300">أمثلة الاستخدام:</div>
-                        ${examplesHtml}
-                    </div>
-                </div>
-
-                <button onclick="nextLessonStep('${title.replace(/'/g, "\\'")}', '${(tip || '').replace(/'/g, "\\'")}')" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-sm">
-                    ${activeWordIdx + 1 < total ? 'التالي ←' : 'إتمام الدرس وفتح التالي (+25 XP) ✓'}
-                </button>
-            `;
-        }
-
-        function nextLessonStep(title, tip) {
-            if (activeWordIdx + 1 < activeLessonWords.length) {
-                activeWordIdx++;
-                renderCurrentStepCard(title, tip);
-            } else {
-                if (!userState.completed.includes(activeLessonNum)) {
-                    userState.completed.push(activeLessonNum);
-                    userState.xp += 25;
-                }
-                saveState();
-                renderRoadmap();
-                closeModal();
-            }
-        }
-
-        function openExamModal(status) {
-            if (status === 'locked') {
-                showModal('الامتحان النهائي مقفل', `أكمل جميع الـ 30 درساً أولاً (${userState.completed.length} / 30).`);
-                return;
-            }
-            showModal('الامتحان النهائي 🎉', 'مبروك! أكملت كل الدروس الـ 30. يمكنك الآن بدء امتحان المستوى النهائي (+100 XP).');
-        }
-
-        /* ==========================================
-           5. التبويبات والقائمة العلوية
-        =========================================== */
-        function switchTab(tab) {
-            ['lessons', 'stories', 'progress'].forEach(t => {
-                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`nav-${t}`);
-                btn.className = t === tab
-                    ? 'flex flex-col items-center justify-center gap-1 text-sage-700 dark:text-sage-200 bg-sage-100/70 dark:bg-sage-800/60 transition'
-                    : 'flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition';
-            });
-        }
-
-        function toggleTopMenu(e) {
-            if (e) e.stopPropagation();
-            document.getElementById('top-menu').classList.toggle('hidden');
-        }
-        document.addEventListener('click', () => document.getElementById('top-menu').classList.add('hidden'));
-
-        function openMenuInfo(type) {
-            document.getElementById('top-menu').classList.add('hidden');
-            if (type === 'lang') {
-                document.getElementById('modal-title').innerText = 'اختر لغة التعلم';
-                document.getElementById('modal-body').innerHTML = `
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="setLang('de')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='de' ? 'bg-sage-600 text-white' : 'bg-sage-50 dark:bg-sage-800'}">🇩🇪 الألمانية</button>
-                        <button onclick="setLang('en')" class="p-3 rounded-xl font-bold text-sm border ${currentLang==='en' ? 'bg-sage-600 text-white' : 'bg-sage-50 dark:bg-sage-800'}">🇬🇧 الإنجليزية</button>
-                    </div>`;
-                document.getElementById('info-modal').classList.remove('hidden');
-                return;
-            }
-            showModal(type === 'profile' ? 'الملف الشخصي' : 'ضبط الصوت', 'سيتم تفعيل هذه الإعدادات في الخطوة القادمة.');
-        }
-
-        function setLang(code) { currentLang = code; saveState(); renderRoadmap(); closeModal(); }
-        function showModal(title, body) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-body').innerHTML = `<p class="mb-4">${body}</p><button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm">إغلاق</button>`;
-            document.getElementById('info-modal').classList.remove('hidden');
-        }
-        function closeModal() { document.getElementById('info-modal').classList.add('hidden'); }
-        document.getElementById('theme-btn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
-
-        renderRoadmap();
-    </script>
+    <!-- ربط الملفات الأربعة المنفصلة -->
+    <script src="langs.js"></script>
+    <script src="lessons.js"></script>
+    <script src="stories.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
