@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة تحكم WordFlow</title>
+  <title>لوحة تحكم WordFlow (متعددة اللغات)</title>
   <style>
     :root {
       --bg: #f4f7f5;
@@ -15,15 +15,11 @@
       --border: #d9e3de;
       --danger: #b84a4a;
       --ok: #2e7d5b;
+      --warn: #b87a24;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-    }
-    .container { max-width: 760px; margin: 0 auto; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 780px; margin: 0 auto; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -32,12 +28,12 @@
       margin-bottom: 16px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
-    h1, h2 { margin: 0 0 12px; color: var(--primary); }
-    .muted { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    h1, h2 { margin: 0 0 10px; color: var(--primary); }
+    .muted { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
-    input, select, textarea {
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input, select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -46,10 +42,7 @@
       background: #fbfdfc;
       color: var(--text);
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
     button {
       background: var(--primary);
       color: #fff;
@@ -63,41 +56,17 @@
     button:hover { background: var(--primary-hover); }
     button.secondary { background: #e6efea; color: var(--primary); }
     button.danger { background: var(--danger); }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      text-align: center;
-    }
-    .stat-box {
-      background: #f0f6f2;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+    .stat-box { background: #f0f6f2; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat-num { font-size: 22px; font-weight: 700; color: var(--primary); }
     .stat-label { font-size: 12px; color: var(--muted); }
     .hidden { display: none !important; }
-    .msg {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-top: 10px;
-    }
+    .msg { padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 10px; }
     .msg.error { background: #fdecec; color: var(--danger); border: 1px solid #f5c6c6; }
     .msg.ok { background: #eaf7f0; color: var(--ok); border: 1px solid #bfe6cf; }
+    .msg.warn { background: #fff7e6; color: var(--warn); border: 1px solid #f2d9a0; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    pre {
-      background: #1a2420;
-      color: #e6f2ec;
-      padding: 12px;
-      border-radius: 10px;
-      overflow-x: auto;
-      font-size: 12px;
-      direction: ltr;
-      text-align: left;
-      max-height: 280px;
-    }
     .word-item {
       display: flex;
       justify-content: space-between;
@@ -105,6 +74,7 @@
       padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
+      gap: 8px;
     }
     .word-item:last-child { border-bottom: none; }
     .badge {
@@ -113,7 +83,12 @@
       color: var(--primary);
       padding: 2px 8px;
       border-radius: 99px;
-      margin-right: 6px;
+      margin-left: 4px;
+      display: inline-block;
+    }
+    .lang-pill {
+      background: #3b6b59;
+      color: #fff;
     }
   </style>
 </head>
@@ -135,8 +110,8 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <div>
-            <h1>⚙️ لوحة تحكم WordFlow</h1>
-            <p class="muted" style="margin:0;">إدارة الكلمات الألمانية وتصدير ملفات الدفعات بسهولة</p>
+            <h1>🌍 لوحة تحكم WordFlow</h1>
+            <p class="muted" style="margin:0;">إدارة كل اللغات (ألماني، إنجليزي، إسباني، عربي) والنشر المباشر لـ GitHub</p>
           </div>
           <div style="display:flex; gap:8px;">
             <a href="index.html" style="text-decoration:none;"><button class="secondary">عرض الموقع</button></a>
@@ -145,59 +120,82 @@
         </div>
       </div>
 
+      <!-- إعدادات GitHub API -->
       <div class="card">
-        <h2>إحصائيات المنهج الحالي</h2>
+        <h2>🔗 ربط GitHub (مرة واحدة فقط)</h2>
+        <p class="muted">المفتاح يُحفظ في متصفحك فقط ولا يُرفع على GitHub.</p>
+        <div class="grid">
+          <div>
+            <label>GitHub Token</label>
+            <input id="gh-token" type="password" placeholder="github_pat_... أو ghp_..." />
+          </div>
+          <div>
+            <label>اسم ملف التوزيع المشترك</label>
+            <input id="gh-file" value="words_admin.js" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary" onclick="saveGhConfig()">حفظ الإعدادات</button>
+          <span id="gh-status" class="muted" style="align-self:center; margin:0;"></span>
+        </div>
+      </div>
+
+      <!-- اختيار اللغة + إحصائيات -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin:0;">إحصائيات المنهج</h2>
+          <div style="min-width:180px;">
+            <select id="w-lang" onchange="onLangChange()">
+              <option value="de">🇩🇪 الألمانية (de)</option>
+              <option value="en">🇬🇧 الإنجليزية (en)</option>
+              <option value="es">🇪🇸 الإسبانية (es)</option>
+              <option value="ar">🇪🇬 العربية (ar)</option>
+            </select>
+          </div>
+        </div>
         <div class="stats">
           <div class="stat-box">
             <div class="stat-num" id="stat-lessons">0</div>
-            <div class="stat-label">عدد الدروس</div>
+            <div class="stat-label">دروس اللغة المختارة</div>
           </div>
           <div class="stat-box">
             <div class="stat-num" id="stat-words">0</div>
-            <div class="stat-label">الكلمات المحمّلة</div>
+            <div class="stat-label">كلمات اللغة المختارة</div>
           </div>
           <div class="stat-box">
             <div class="stat-num" id="stat-new">0</div>
-            <div class="stat-label">كلمات جديدة بالمسودة</div>
+            <div class="stat-label">جاهز للنشر (كل اللغات)</div>
           </div>
         </div>
       </div>
 
+      <!-- إضافة كلمة جديدة -->
       <div class="card">
         <h2>➕ إضافة كلمة جديدة</h2>
         <div class="grid">
-          <div>
+          <div id="article-wrap">
             <label>الأداة (Article)</label>
-            <select id="w-article">
-              <option value="der">der (مذكر)</option>
-              <option value="die">die (مؤنث / جمع)</option>
-              <option value="das">das (محايد)</option>
-              <option value="">بدون أداة (فعل / صفة / ظرف)</option>
-            </select>
+            <select id="w-article"></select>
           </div>
           <div>
-            <label>الكلمة بالألماني *</label>
-            <input id="w-word" placeholder="مثال: Haustür" />
+            <label id="word-label">الكلمة *</label>
+            <input id="w-word" placeholder="اكتب الكلمة..." />
           </div>
-          <div>
+          <div id="plural-wrap">
             <label>الجمع (Plural)</label>
             <input id="w-plural" placeholder="مثال: die Haustüren" />
           </div>
           <div>
-            <label>النطق الصوتي (IPA) - اختياري</label>
-            <input id="w-phonetic" placeholder="[ˈhaʊ̯sˌtyːɐ̯]" />
-          </div>
-          <div>
-            <label>المعنى بالعربي *</label>
+            <label>المعنى / الترجمة بالعربي *</label>
             <input id="w-ar" placeholder="مثال: باب المنزل الرئيسي" />
           </div>
           <div>
             <label>ملاحظة مختصرة</label>
-            <input id="w-note" placeholder="مثال: مركبة من Haus + Tür" />
+            <input id="w-note" placeholder="مثال: مركبة أو قاعدة نطق" />
           </div>
           <div>
-            <label>رقم الدرس</label>
-            <input id="w-lesson" type="number" min="1" max="75" value="1" />
+            <label>رقم الدرس (1-30)</label>
+            <input id="w-lesson" type="number" min="1" max="30" value="1" />
           </div>
           <div>
             <label>المستوى</label>
@@ -207,36 +205,34 @@
               <option value="B1">B1</option>
               <option value="B2">B2</option>
               <option value="C1">C1</option>
-              <option value="C2">C2</option>
             </select>
           </div>
+          <div>
+            <label>جملة مثال (بلغتها)</label>
+            <input id="w-ex-text" placeholder="اكتب جملة مثال..." />
+          </div>
         </div>
-        <div class="grid" style="margin-top:12px;">
-          <div>
-            <label>جملة مثال (ألماني)</label>
-            <input id="w-ex-de" placeholder="Hast du die Haustür abgeschlossen?" />
-          </div>
-          <div>
-            <label>ترجمة المثال (عربي)</label>
-            <input id="w-ex-ar" placeholder="هل أغلقت باب المنزل؟" />
-          </div>
+        <div style="margin-top:12px;">
+          <label>ترجمة المثال (عربي)</label>
+          <input id="w-ex-ar" placeholder="ترجمة الجملة..." />
         </div>
         <div class="actions">
-          <button onclick="addWord()">إضافة إلى المسودة</button>
+          <button onclick="addWord()">إضافة للقائمة</button>
           <button class="secondary" onclick="clearForm()">تفريغ الخانات</button>
         </div>
         <div id="form-msg" class="msg hidden"></div>
       </div>
 
+      <!-- قائمة الكلمات والنشر المباشر -->
       <div class="card">
-        <h2>📝 الكلمات المضافة في هذه المسودة (<span id="draft-count">0</span>)</h2>
+        <h2>🚀 الكلمات الجاهزة للنشر (<span id="draft-count">0</span>)</h2>
+        <p class="muted">يتم توزيع كل كلمة تلقائياً داخل الكود على لغتها ودرسها ومستواها.</p>
         <div id="draft-list" class="muted">لا توجد كلمات جديدة بعد.</div>
         <div class="actions">
-          <button onclick="generateBatchCode()">توليد كود ملف الدفعة</button>
-          <button class="secondary" onclick="copyCode()">نسخ الكود</button>
-          <button class="danger" onclick="clearDraft()">مسح المسودة</button>
+          <button id="publish-btn" onclick="publishToGitHub()">حفظ ونشر على GitHub مباشرة</button>
+          <button class="danger" onclick="clearDraft()">مسح القائمة</button>
         </div>
-        <pre id="code-output" class="hidden"></pre>
+        <div id="pub-msg" class="msg hidden"></div>
       </div>
     </div>
   </div>
@@ -246,49 +242,109 @@
   <script src="lessons.js"></script>
   <script src="de_batch_1.js"></script>
   <script src="de_batch_500.js"></script>
+  <script src="words_admin.js"></script>
 
   <script>
-    // غيّر الرقم السري هنا لو حابب
     const ADMIN_PIN = "2026";
-    const DRAFT_KEY = "wordflow_admin_draft_de";
-    let draftWords = JSON.parse(localStorage.getItem(DRAFT_KEY) || "[]");
-    let existingSet = new Set();
+    const GH_OWNER = "waheedlinog";
+    const GH_REPO = "WordFlow";
+    const GH_BRANCH = "main";
+    const DRAFT_KEY = "wordflow_admin_draft_multi";
+    const TOKEN_KEY = "wordflow_gh_token";
+    const FILE_KEY = "wordflow_gh_file_multi";
 
-    function initStats() {
-      existingSet.clear();
-      const lessons = (typeof CURRICULUM_DATA !== "undefined" && CURRICULUM_DATA.de && Array.isArray(CURRICULUM_DATA.de.lessons))
-        ? CURRICULUM_DATA.de.lessons
-        : [];
-      let totalWords = 0;
-      lessons.forEach(l => {
-        if (Array.isArray(l.words)) {
-          l.words.forEach(w => {
-            if (w && w.word) {
-              const key = w.word.trim().toLowerCase();
-              if (!existingSet.has(key)) {
-                existingSet.add(key);
-                totalWords++;
-              }
-            }
-          });
-        }
+    const LANG_META = {
+      de: { name: "ألماني", articles: [["der", "der (مذكر)"], ["die", "die (مؤنث / جمع)"], ["das", "das (محايد)"], ["", "بدون أداة (فعل / صفة / ظرف)"]], showPlural: true },
+      en: { name: "إنجليزي", articles: [], showPlural: true },
+      es: { name: "إسباني", articles: [["el", "el (مذكر)"], ["la", "la (مؤنث)"], ["los", "los (جمع مذكر)"], ["las", "las (جمع مؤنث)"], ["", "بدون أداة (فعل / صفة)"]], showPlural: true },
+      ar: { name: "عربي", articles: [], showPlural: true }
+    };
+
+    let draftWords = JSON.parse(localStorage.getItem(DRAFT_KEY) || "[]");
+    let existingByLang = { de: new Set(), en: new Set(), es: new Set(), ar: new Set() };
+
+    function currentLang() {
+      return document.getElementById("w-lang").value;
+    }
+
+    function updateLangUI() {
+      const lang = currentLang();
+      const meta = LANG_META[lang];
+      const artWrap = document.getElementById("article-wrap");
+      const artSel = document.getElementById("w-article");
+
+      if (meta.articles.length) {
+        artWrap.classList.remove("hidden");
+        artSel.innerHTML = meta.articles.map(([v, label]) => `<option value="${v}">${label}</option>`).join("");
+      } else {
+        artWrap.classList.add("hidden");
+        artSel.innerHTML = `<option value=""></option>`;
+      }
+      document.getElementById("word-label").textContent = `الكلمة (${meta.name}) *`;
+    }
+
+    function collectExisting() {
+      ["de", "en", "es", "ar"].forEach(lang => {
+        existingByLang[lang] = new Set();
+        const data = (typeof CURRICULUM_DATA !== "undefined" && CURRICULUM_DATA[lang]) ? CURRICULUM_DATA[lang] : null;
+        if (!data || !Array.isArray(data.lessons)) return;
+        data.lessons.forEach(l => {
+          if (Array.isArray(l.words)) {
+            l.words.forEach(w => {
+              if (w && w.word) existingByLang[lang].add(w.word.trim().toLowerCase());
+            });
+          }
+        });
       });
-      document.getElementById("stat-lessons").textContent = lessons.length;
-      document.getElementById("stat-words").textContent = totalWords;
-      renderDraft();
+    }
+
+    function updateStats() {
+      collectExisting();
+      const lang = currentLang();
+      const data = (typeof CURRICULUM_DATA !== "undefined" && CURRICULUM_DATA[lang]) ? CURRICULUM_DATA[lang] : null;
+      const lessonsCount = (data && Array.isArray(data.lessons)) ? data.lessons.length : 0;
+      document.getElementById("stat-lessons").textContent = lessonsCount;
+      document.getElementById("stat-words").textContent = existingByLang[lang].size;
+      document.getElementById("stat-new").textContent = draftWords.length;
+    }
+
+    function onLangChange() {
+      updateLangUI();
+      updateStats();
+    }
+
+    function loadGhConfig() {
+      document.getElementById("gh-token").value = localStorage.getItem(TOKEN_KEY) || "";
+      document.getElementById("gh-file").value = localStorage.getItem(FILE_KEY) || "words_admin.js";
+      updateGhStatus();
+    }
+
+    function saveGhConfig() {
+      const token = document.getElementById("gh-token").value.trim();
+      const file = document.getElementById("gh-file").value.trim() || "words_admin.js";
+      localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(FILE_KEY, file);
+      updateGhStatus();
+      showMsg("pub-msg", "تم حفظ إعدادات GitHub في متصفحك.", "ok");
+    }
+
+    function updateGhStatus() {
+      const t = localStorage.getItem(TOKEN_KEY);
+      document.getElementById("gh-status").textContent = t ? "✅ جاهز للنشر" : "⚠️ لم يتم إدخال Token بعد";
     }
 
     function checkPin() {
-      const val = document.getElementById("pin-input").value.trim();
-      const msg = document.getElementById("login-msg");
-      if (val === ADMIN_PIN) {
+      if (document.getElementById("pin-input").value.trim() === ADMIN_PIN) {
         sessionStorage.setItem("wf_admin_ok", "1");
-        msg.classList.add("hidden");
+        document.getElementById("login-msg").classList.add("hidden");
         document.getElementById("login-card").classList.add("hidden");
         document.getElementById("admin-panel").classList.remove("hidden");
-        initStats();
+        updateLangUI();
+        loadGhConfig();
+        updateStats();
+        renderDraft();
       } else {
-        msg.classList.remove("hidden");
+        document.getElementById("login-msg").classList.remove("hidden");
       }
     }
 
@@ -303,57 +359,50 @@
       document.getElementById("pin-input").value = "";
     }
 
-    function showMsg(text, type) {
-      const el = document.getElementById("form-msg");
+    function showMsg(elId, text, type) {
+      const el = document.getElementById(elId);
       el.textContent = text;
       el.className = "msg " + type;
       el.classList.remove("hidden");
     }
 
     function addWord() {
-      const article = document.getElementById("w-article").value;
+      const lang = currentLang();
+      const article = document.getElementById("w-article").value || "";
       const word = document.getElementById("w-word").value.trim();
       const plural = document.getElementById("w-plural").value.trim() || "(لا يُجمع)";
-      const phonetic = document.getElementById("w-phonetic").value.trim();
       const ar = document.getElementById("w-ar").value.trim();
       const note = document.getElementById("w-note").value.trim();
       const lessonNum = parseInt(document.getElementById("w-lesson").value, 10) || 1;
       const level = document.getElementById("w-level").value;
-      const exDe = document.getElementById("w-ex-de").value.trim();
+      const exText = document.getElementById("w-ex-text").value.trim();
       const exAr = document.getElementById("w-ex-ar").value.trim();
 
       if (!word || !ar) {
-        showMsg("من فضلك اكتب الكلمة بالألماني والمعنى بالعربي.", "error");
+        showMsg("form-msg", "من فضلك اكتب الكلمة ومعناها.", "error");
         return;
       }
 
       const norm = word.toLowerCase();
-      if (existingSet.has(norm) || draftWords.some(x => x.word.toLowerCase() === norm)) {
-        showMsg("تنبيه: الكلمة دي موجودة بالفعل (في الموقع أو في المسودة)!", "error");
+      if ((existingByLang[lang] && existingByLang[lang].has(norm)) ||
+          draftWords.some(x => x.lang === lang && x.word.toLowerCase() === norm)) {
+        showMsg("form-msg", `تنبيه: الكلمة دي موجودة بالفعل في اللغة (${LANG_META[lang].name})!`, "error");
         return;
       }
 
-      const entry = {
-        lessonNum,
-        level,
-        article,
-        word,
-        plural,
-        phonetic,
-        ar,
-        note,
-        examples: exDe ? [{ text: exDe, ar: exAr }] : []
-      };
-
-      draftWords.push(entry);
+      draftWords.push({
+        lang, lessonNum, level, article, word, plural, phonetic: "", ar, note,
+        examples: exText ? [{ text: exText, ar: exAr }] : []
+      });
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draftWords));
-      showMsg("تمت إضافة الكلمة للمسودة بنجاح.", "ok");
+      showMsg("form-msg", `تمت الإضافة لقائمة النشر (${LANG_META[lang].name}).`, "ok");
       clearForm();
       renderDraft();
+      updateStats();
     }
 
     function clearForm() {
-      ["w-word", "w-plural", "w-phonetic", "w-ar", "w-note", "w-ex-de", "w-ex-ar"].forEach(id => {
+      ["w-word", "w-plural", "w-ar", "w-note", "w-ex-text", "w-ex-ar"].forEach(id => {
         document.getElementById(id).value = "";
       });
     }
@@ -362,14 +411,14 @@
       draftWords.splice(idx, 1);
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draftWords));
       renderDraft();
+      updateStats();
     }
 
     function clearDraft() {
-      if (!draftWords.length) return;
       draftWords = [];
       localStorage.removeItem(DRAFT_KEY);
-      document.getElementById("code-output").classList.add("hidden");
       renderDraft();
+      updateStats();
     }
 
     function renderDraft() {
@@ -387,6 +436,7 @@
       list.innerHTML = draftWords.map((w, i) => `
         <div class="word-item">
           <div>
+            <span class="badge lang-pill">${LANG_META[w.lang].name}</span>
             <span class="badge">درس ${w.lessonNum} - ${w.level}</span>
             <strong>${w.article ? w.article + " " : ""}${w.word}</strong> — ${w.ar}
           </div>
@@ -395,60 +445,114 @@
       `).join("");
     }
 
-    function generateBatchCode() {
-      if (!draftWords.length) {
-        showMsg("أضف كلمة واحدة على الأقل لتوليد الكود.", "error");
-        return;
-      }
+    function buildMultiLangJS(wordsArr) {
       const grouped = {};
-      draftWords.forEach(w => {
-        const key = `${w.lessonNum}_${w.level}`;
-        if (!grouped[key]) grouped[key] = { lessonNum: w.lessonNum, level: w.level, words: [] };
+      wordsArr.forEach(w => {
+        const key = `${w.lang}__${w.lessonNum}__${w.level}`;
+        if (!grouped[key]) grouped[key] = { lang: w.lang, lessonNum: w.lessonNum, level: w.level, words: [] };
         grouped[key].words.push({
-          article: w.article,
-          word: w.word,
-          plural: w.plural,
-          phonetic: w.phonetic,
-          ar: w.ar,
-          note: w.note,
-          examples: w.examples
+          article: w.article, word: w.word, plural: w.plural,
+          phonetic: w.phonetic || "", ar: w.ar, note: w.note || "",
+          examples: w.examples || []
         });
       });
 
       const arr = Object.values(grouped);
-      const code = `/* WordFlow - دفعة جديدة من لوحة التحكم (${draftWords.length} كلمة) */
+      return `/* WordFlow - ملف التوزيع التلقائي متعدد اللغات (${wordsArr.length} كلمة) */
 (function () {
-  if (typeof CURRICULUM_DATA === 'undefined' || !CURRICULUM_DATA.de) return;
+  if (typeof CURRICULUM_DATA === 'undefined') return;
+  const ADMIN_MULTI_BATCH = ${JSON.stringify(arr, null, 2)};
 
-  const NEW_BATCH_DATA = ${JSON.stringify(arr, null, 2)};
-
-  NEW_BATCH_DATA.forEach(group => {
-    const targetLesson = CURRICULUM_DATA.de.lessons.find(l => l.num === group.lessonNum);
-    if (targetLesson && Array.isArray(targetLesson.words)) {
+  ADMIN_MULTI_BATCH.forEach(group => {
+    if (!CURRICULUM_DATA[group.lang]) {
+      CURRICULUM_DATA[group.lang] = { lessons: [] };
+    }
+    if (!Array.isArray(CURRICULUM_DATA[group.lang].lessons)) {
+      CURRICULUM_DATA[group.lang].lessons = [];
+    }
+    let targetLesson = CURRICULUM_DATA[group.lang].lessons.find(l => l.num === group.lessonNum);
+    if (!targetLesson) {
+      targetLesson = {
+        num: group.lessonNum,
+        title: "درس " + group.lessonNum,
+        level: group.level,
+        words: []
+      };
+      CURRICULUM_DATA[group.lang].lessons.push(targetLesson);
+    }
+    if (Array.isArray(targetLesson.words)) {
       targetLesson.words.push(...group.words);
     }
   });
-})();`;
-
-      const out = document.getElementById("code-output");
-      out.textContent = code;
-      out.classList.remove("hidden");
+})();
+`;
     }
 
-    function copyCode() {
-      const out = document.getElementById("code-output");
-      if (out.classList.contains("hidden")) {
-        generateBatchCode();
+    function toBase64Unicode(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    async function publishToGitHub() {
+      const token = localStorage.getItem(TOKEN_KEY) || document.getElementById("gh-token").value.trim();
+      const filePath = localStorage.getItem(FILE_KEY) || document.getElementById("gh-file").value.trim() || "words_admin.js";
+
+      if (!token) {
+        showMsg("pub-msg", "من فضلك أدخل GitHub Token واضغط حفظ الإعدادات أولاً.", "error");
+        return;
       }
-      navigator.clipboard.writeText(out.textContent).then(() => {
-        showMsg("تم نسخ الكود! تقدر تحفظه في ملف جديد على GitHub.", "ok");
-      });
+      if (!draftWords.length) {
+        showMsg("pub-msg", "أضف كلمة واحدة على الأقل قبل النشر.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("publish-btn");
+      btn.disabled = true;
+      showMsg("pub-msg", "جاري النشر إلى GitHub...", "warn");
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${filePath}`;
+        const headers = {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        };
+
+        let sha = undefined;
+        const getRes = await fetch(apiUrl + `?ref=${GH_BRANCH}`, { headers });
+        if (getRes.ok) {
+          const data = await getRes.json();
+          sha = data.sha;
+        }
+
+        const jsContent = buildMultiLangJS(draftWords);
+        const body = {
+          message: `Update ${filePath} via WordFlow Multi-Lang Admin (${draftWords.length} words)`,
+          content: toBase64Unicode(jsContent),
+          branch: GH_BRANCH
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, { method: "PUT", headers, body: JSON.stringify(body) });
+        if (!putRes.ok) {
+          const err = await putRes.json();
+          throw new Error(err.message || `HTTP ${putRes.status}`);
+        }
+
+        showMsg("pub-msg", `✅ تم النشر بنجاح إلى ${filePath}! الكود وزّع كل الكلمات على لغاتها تلقائياً.`, "ok");
+      } catch (e) {
+        showMsg("pub-msg", `❌ فشل النشر: ${e.message}`, "error");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     if (sessionStorage.getItem("wf_admin_ok") === "1") {
       document.getElementById("login-card").classList.add("hidden");
       document.getElementById("admin-panel").classList.remove("hidden");
-      initStats();
+      updateLangUI();
+      loadGhConfig();
+      updateStats();
+      renderDraft();
     }
   </script>
 </body>
