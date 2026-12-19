@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم WordFlow</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #3b6b59;
+      --primary-hover: #2f5748;
+      --text: #1f2d28;
+      --muted: #64756e;
+      --border: #d9e3de;
+      --danger: #b84a4a;
+      --ok: #2e7d5b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    h1, h2 { margin: 0 0 12px; color: var(--primary); }
+    .muted { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fbfdfc;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #e6efea; color: var(--primary); }
+    button.danger { background: var(--danger); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .stat-box {
+      background: #f0f6f2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat-num { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .msg.error { background: #fdecec; color: var(--danger); border: 1px solid #f5c6c6; }
+    .msg.ok { background: #eaf7f0; color: var(--ok); border: 1px solid #bfe6cf; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    pre {
+      background: #1a2420;
+      color: #e6f2ec;
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      max-height: 280px;
+    }
+    .word-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .word-item:last-child { border-bottom: none; }
+    .badge {
+      font-size: 11px;
+      background: #e6efea;
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- شاشة القفل -->
+    <div id="login-card" class="card" style="max-width: 420px; margin: 48px auto; text-align: center;">
+      <h1>🔒 لوحة تحكم WordFlow</h1>
+      <p class="muted">أدخل الرقم السري للمتابعة</p>
+      <input id="pin-input" type="password" placeholder="الرقم السري" style="text-align:center; font-size:18px; letter-spacing:4px;" />
+      <div class="actions" style="justify-content:center;">
+        <button onclick="checkPin()" style="width:100%;">دخول</button>
+      </div>
+      <div id="login-msg" class="msg error hidden">الرقم السري غير صحيح.</div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div id="admin-panel" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h1>⚙️ لوحة تحكم WordFlow</h1>
+            <p class="muted" style="margin:0;">إدارة الكلمات الألمانية وتصدير ملفات الدفعات بسهولة</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="index.html" style="text-decoration:none;"><button class="secondary">عرض الموقع</button></a>
+            <button class="danger" onclick="logout()">خروج</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>إحصائيات المنهج الحالي</h2>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-num" id="stat-lessons">0</div>
+            <div class="stat-label">عدد الدروس</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-words">0</div>
+            <div class="stat-label">الكلمات المحمّلة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="stat-new">0</div>
+            <div class="stat-label">كلمات جديدة بالمسودة</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>➕ إضافة كلمة جديدة</h2>
+        <div class="grid">
+          <div>
+            <label>الأداة (Article)</label>
+            <select id="w-article">
+              <option value="der">der (مذكر)</option>
+              <option value="die">die (مؤنث / جمع)</option>
+              <option value="das">das (محايد)</option>
+              <option value="">بدون أداة (فعل / صفة / ظرف)</option>
+            </select>
+          </div>
+          <div>
+            <label>الكلمة بالألماني *</label>
+            <input id="w-word" placeholder="مثال: Haustür" />
+          </div>
+          <div>
+            <label>الجمع (Plural)</label>
+            <input id="w-plural" placeholder="مثال: die Haustüren" />
+          </div>
+          <div>
+            <label>النطق الصوتي (IPA) - اختياري</label>
+            <input id="w-phonetic" placeholder="[ˈhaʊ̯sˌtyːɐ̯]" />
+          </div>
+          <div>
+            <label>المعنى بالعربي *</label>
+            <input id="w-ar" placeholder="مثال: باب المنزل الرئيسي" />
+          </div>
+          <div>
+            <label>ملاحظة مختصرة</label>
+            <input id="w-note" placeholder="مثال: مركبة من Haus + Tür" />
+          </div>
+          <div>
+            <label>رقم الدرس</label>
+            <input id="w-lesson" type="number" min="1" max="75" value="1" />
+          </div>
+          <div>
+            <label>المستوى</label>
+            <select id="w-level">
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:12px;">
+          <div>
+            <label>جملة مثال (ألماني)</label>
+            <input id="w-ex-de" placeholder="Hast du die Haustür abgeschlossen?" />
+          </div>
+          <div>
+            <label>ترجمة المثال (عربي)</label>
+            <input id="w-ex-ar" placeholder="هل أغلقت باب المنزل؟" />
+          </div>
+        </div>
+        <div class="actions">
+          <button onclick="addWord()">إضافة إلى المسودة</button>
+          <button class="secondary" onclick="clearForm()">تفريغ الخانات</button>
+        </div>
+        <div id="form-msg" class="msg hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>📝 الكلمات المضافة في هذه المسودة (<span id="draft-count">0</span>)</h2>
+        <div id="draft-list" class="muted">لا توجد كلمات جديدة بعد.</div>
+        <div class="actions">
+          <button onclick="generateBatchCode()">توليد كود ملف الدفعة</button>
+          <button class="secondary" onclick="copyCode()">نسخ الكود</button>
+          <button class="danger" onclick="clearDraft()">مسح المسودة</button>
+        </div>
+        <pre id="code-output" class="hidden"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- قراءة ملفات المنهج الحالية لعد الكلمات ومنع التكرار -->
+  <script src="langs.js"></script>
+  <script src="lessons.js"></script>
+  <script src="de_batch_1.js"></script>
+  <script src="de_batch_500.js"></script>
+
+  <script>
+    // غيّر الرقم السري هنا لو حابب
+    const ADMIN_PIN = "2026";
+    const DRAFT_KEY = "wordflow_admin_draft_de";
+    let draftWords = JSON.parse(localStorage.getItem(DRAFT_KEY) || "[]");
+    let existingSet = new Set();
+
+    function initStats() {
+      existingSet.clear();
+      const lessons = (typeof CURRICULUM_DATA !== "undefined" && CURRICULUM_DATA.de && Array.isArray(CURRICULUM_DATA.de.lessons))
+        ? CURRICULUM_DATA.de.lessons
+        : [];
+      let totalWords = 0;
+      lessons.forEach(l => {
+        if (Array.isArray(l.words)) {
+          l.words.forEach(w => {
+            if (w && w.word) {
+              const key = w.word.trim().toLowerCase();
+              if (!existingSet.has(key)) {
+                existingSet.add(key);
+                totalWords++;
+              }
+            }
+          });
+        }
+      });
+      document.getElementById("stat-lessons").textContent = lessons.length;
+      document.getElementById("stat-words").textContent = totalWords;
+      renderDraft();
+    }
+
+    function checkPin() {
+      const val = document.getElementById("pin-input").value.trim();
+      const msg = document.getElementById("login-msg");
+      if (val === ADMIN_PIN) {
+        sessionStorage.setItem("wf_admin_ok", "1");
+        msg.classList.add("hidden");
+        document.getElementById("login-card").classList.add("hidden");
+        document.getElementById("admin-panel").classList.remove("hidden");
+        initStats();
+      } else {
+        msg.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("pin-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") checkPin();
+    });
+
+    function logout() {
+      sessionStorage.removeItem("wf_admin_ok");
+      document.getElementById("admin-panel").classList.add("hidden");
+      document.getElementById("login-card").classList.remove("hidden");
+      document.getElementById("pin-input").value = "";
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById("form-msg");
+      el.textContent = text;
+      el.className = "msg " + type;
+      el.classList.remove("hidden");
+    }
+
+    function addWord() {
+      const article = document.getElementById("w-article").value;
+      const word = document.getElementById("w-word").value.trim();
+      const plural = document.getElementById("w-plural").value.trim() || "(لا يُجمع)";
+      const phonetic = document.getElementById("w-phonetic").value.trim();
+      const ar = document.getElementById("w-ar").value.trim();
+      const note = document.getElementById("w-note").value.trim();
+      const lessonNum = parseInt(document.getElementById("w-lesson").value, 10) || 1;
+      const level = document.getElementById("w-level").value;
+      const exDe = document.getElementById("w-ex-de").value.trim();
+      const exAr = document.getElementById("w-ex-ar").value.trim();
+
+      if (!word || !ar) {
+        showMsg("من فضلك اكتب الكلمة بالألماني والمعنى بالعربي.", "error");
+        return;
+      }
+
+      const norm = word.toLowerCase();
+      if (existingSet.has(norm) || draftWords.some(x => x.word.toLowerCase() === norm)) {
+        showMsg("تنبيه: الكلمة دي موجودة بالفعل (في الموقع أو في المسودة)!", "error");
+        return;
+      }
+
+      const entry = {
+        lessonNum,
+        level,
+        article,
+        word,
+        plural,
+        phonetic,
+        ar,
+        note,
+        examples: exDe ? [{ text: exDe, ar: exAr }] : []
+      };
+
+      draftWords.push(entry);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draftWords));
+      showMsg("تمت إضافة الكلمة للمسودة بنجاح.", "ok");
+      clearForm();
+      renderDraft();
+    }
+
+    function clearForm() {
+      ["w-word", "w-plural", "w-phonetic", "w-ar", "w-note", "w-ex-de", "w-ex-ar"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+    }
+
+    function removeDraftWord(idx) {
+      draftWords.splice(idx, 1);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draftWords));
+      renderDraft();
+    }
+
+    function clearDraft() {
+      if (!draftWords.length) return;
+      draftWords = [];
+      localStorage.removeItem(DRAFT_KEY);
+      document.getElementById("code-output").classList.add("hidden");
+      renderDraft();
+    }
+
+    function renderDraft() {
+      const list = document.getElementById("draft-list");
+      document.getElementById("draft-count").textContent = draftWords.length;
+      document.getElementById("stat-new").textContent = draftWords.length;
+
+      if (!draftWords.length) {
+        list.innerHTML = "لا توجد كلمات جديدة بعد.";
+        list.className = "muted";
+        return;
+      }
+
+      list.className = "";
+      list.innerHTML = draftWords.map((w, i) => `
+        <div class="word-item">
+          <div>
+            <span class="badge">درس ${w.lessonNum} - ${w.level}</span>
+            <strong>${w.article ? w.article + " " : ""}${w.word}</strong> — ${w.ar}
+          </div>
+          <button class="secondary" style="padding:4px 10px; font-size:12px;" onclick="removeDraftWord(${i})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function generateBatchCode() {
+      if (!draftWords.length) {
+        showMsg("أضف كلمة واحدة على الأقل لتوليد الكود.", "error");
+        return;
+      }
+      const grouped = {};
+      draftWords.forEach(w => {
+        const key = `${w.lessonNum}_${w.level}`;
+        if (!grouped[key]) grouped[key] = { lessonNum: w.lessonNum, level: w.level, words: [] };
+        grouped[key].words.push({
+          article: w.article,
+          word: w.word,
+          plural: w.plural,
+          phonetic: w.phonetic,
+          ar: w.ar,
+          note: w.note,
+          examples: w.examples
+        });
+      });
+
+      const arr = Object.values(grouped);
+      const code = `/* WordFlow - دفعة جديدة من لوحة التحكم (${draftWords.length} كلمة) */
+(function () {
+  if (typeof CURRICULUM_DATA === 'undefined' || !CURRICULUM_DATA.de) return;
+
+  const NEW_BATCH_DATA = ${JSON.stringify(arr, null, 2)};
+
+  NEW_BATCH_DATA.forEach(group => {
+    const targetLesson = CURRICULUM_DATA.de.lessons.find(l => l.num === group.lessonNum);
+    if (targetLesson && Array.isArray(targetLesson.words)) {
+      targetLesson.words.push(...group.words);
+    }
+  });
+})();`;
+
+      const out = document.getElementById("code-output");
+      out.textContent = code;
+      out.classList.remove("hidden");
+    }
+
+    function copyCode() {
+      const out = document.getElementById("code-output");
+      if (out.classList.contains("hidden")) {
+        generateBatchCode();
+      }
+      navigator.clipboard.writeText(out.textContent).then(() => {
+        showMsg("تم نسخ الكود! تقدر تحفظه في ملف جديد على GitHub.", "ok");
+      });
+    }
+
+    if (sessionStorage.getItem("wf_admin_ok") === "1") {
+      document.getElementById("login-card").classList.add("hidden");
+      document.getElementById("admin-panel").classList.remove("hidden");
+      initStats();
+    }
+  </script>
+</body>
+</html>
