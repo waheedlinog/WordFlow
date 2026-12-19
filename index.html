@@ -61,7 +61,9 @@
             unicode-bidi: isolate;
         }
 
-        /* Subtle Grammatical Gender Colors */
+        /* ==========================================
+           VOCABULARY SECTION STYLES (منفصل عن القصص)
+        =========================================== */
         .gender-der { color: #2b6cb0; background: rgba(43, 108, 176, 0.12); border: 1px solid rgba(43, 108, 176, 0.28); }
         .gender-die { color: #b5546a; background: rgba(181, 84, 106, 0.12); border: 1px solid rgba(181, 84, 106, 0.28); }
         .gender-das { color: #3d7a53; background: rgba(61, 122, 83, 0.12); border: 1px solid rgba(61, 122, 83, 0.28); }
@@ -72,7 +74,6 @@
         .dark .gender-die, .dark .gender-la { color: #e295a6; background: rgba(226, 149, 166, 0.15); border-color: rgba(226, 149, 166, 0.3); }
         .dark .gender-das { color: #95c5a8; background: rgba(149, 197, 168, 0.15); border-color: rgba(149, 197, 168, 0.3); }
 
-        /* Highlight target word inside example sentence */
         .word-highlight {
             background-color: rgba(74, 124, 89, 0.16);
             color: #2d5a3c;
@@ -85,7 +86,6 @@
             color: #bfe2cc;
         }
 
-        /* Active speaking pulse */
         .is-speaking {
             border-color: #4a7c59 !important;
             box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.22) !important;
@@ -94,6 +94,45 @@
         .dark .is-speaking {
             border-color: #7ca38f !important;
             background-color: #263630 !important;
+        }
+
+        /* ==========================================
+           STORIES SECTION STYLES (تصميم مستقل للقراءة)
+        =========================================== */
+        .story-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f9faf6 100%);
+            border: 1px solid rgba(164, 195, 178, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .story-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -10px rgba(45, 58, 58, 0.15);
+            border-color: #6b9080;
+        }
+        .dark .story-card {
+            background: linear-gradient(145deg, #252d2d 0%, #212929 100%);
+            border-color: rgba(124, 163, 143, 0.25);
+        }
+        .story-reader-paper {
+            background-color: #fdfcf7;
+            border: 1px solid #e7e2d5;
+            box-shadow: 0 8px 30px -12px rgba(45, 58, 58, 0.08);
+        }
+        .dark .story-reader-paper {
+            background-color: #232a2a;
+            border-color: rgba(124, 163, 143, 0.25);
+        }
+        .story-line-item {
+            border-right: 3px solid transparent;
+            transition: all 0.25s ease;
+        }
+        .story-line-item.is-speaking {
+            border-right-color: #c48d4b !important;
+            background-color: rgba(196, 141, 75, 0.09) !important;
+            box-shadow: none !important;
+        }
+        .dark .story-line-item.is-speaking {
+            background-color: rgba(196, 141, 75, 0.14) !important;
         }
 
         /* 3D Flip Card */
@@ -164,7 +203,6 @@
         }
         .animate-fade { animation: fadeSlideUp 0.3s ease-out forwards; }
 
-        /* Custom subtle scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: #a4c3b2; border-radius: 9999px; }
         .dark ::-webkit-scrollbar-thumb { background: #4a6359; }
@@ -224,11 +262,15 @@
                 </div>
             </div>
 
-            <!-- Main Navigation Tabs -->
-            <nav class="grid grid-cols-3 gap-2 bg-sage-50 dark:bg-[#1e2424] p-1 rounded-2xl border border-sage-200/70 dark:border-sage-700/40">
+            <!-- Main Navigation Tabs (Added Stories Tab) -->
+            <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-sage-50 dark:bg-[#1e2424] p-1 rounded-2xl border border-sage-200/70 dark:border-sage-700/40">
                 <button type="button" onclick="switchMainTab('lessons')" id="nav-lessons" class="nav-tab py-2 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
                     <i class="fa-solid fa-book-open"></i>
                     <span>المسار والدروس</span>
+                </button>
+                <button type="button" onclick="switchMainTab('stories')" id="nav-stories" class="nav-tab py-2 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                    <span>القصص</span>
                 </button>
                 <button type="button" onclick="switchMainTab('games')" id="nav-games" class="nav-tab py-2 px-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all">
                     <i class="fa-solid fa-gamepad"></i>
@@ -247,13 +289,11 @@
     =========================================== -->
     <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
 
-        <!-- 1. LESSONS TAB -->
+        <!-- 1. LESSONS & VOCABULARY TAB -->
         <section id="tab-lessons" class="animate-fade">
             <!-- Level Selector Bar (A1 to C1) -->
             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                <div class="flex flex-wrap items-center gap-2" id="level-pills">
-                    <!-- Populated via JS -->
-                </div>
+                <div class="flex flex-wrap items-center gap-2" id="level-pills"></div>
 
                 <!-- Current Level Progress Summary -->
                 <div class="flex-1 min-w-[220px] max-w-xs bg-white dark:bg-[#252d2d] px-4 py-2.5 rounded-2xl border border-sage-200/80 dark:border-sage-700/40 shadow-sm">
@@ -269,9 +309,7 @@
 
             <!-- 30-Lesson Grid View -->
             <div id="lessons-grid-wrapper">
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3" id="lessons-grid">
-                    <!-- 30 Lesson Cards rendered via JS -->
-                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3" id="lessons-grid"></div>
             </div>
 
             <!-- Inside Lesson Detail View -->
@@ -343,9 +381,7 @@
                                     <th class="py-3 px-4 w-20 text-center">استماع</th>
                                 </tr>
                             </thead>
-                            <tbody id="detail-vocab-list" class="divide-y divide-sage-100 dark:divide-sage-700/30 text-sm">
-                                <!-- Rendered via JS -->
-                            </tbody>
+                            <tbody id="detail-vocab-list" class="divide-y divide-sage-100 dark:divide-sage-700/30 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
@@ -366,16 +402,80 @@
                         </div>
                     </div>
 
-                    <div id="detail-sentences-ordered" class="space-y-3">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="detail-sentences-ordered" class="space-y-3"></div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. CARD GAME TAB -->
+        <!-- 2. STORIES TAB (تصميم مستقل تماماً عن قسم الكلمات) -->
+        <section id="tab-stories" class="hidden animate-fade">
+            <!-- Stories Header & Filter -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-sage-800 dark:text-sage-100 flex items-center gap-2.5">
+                        <span class="w-10 h-10 rounded-2xl bg-[#f2ebe1] dark:bg-[#3a332b] text-[#c48d4b] flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </span>
+                        مكتبة القصص القصيرة
+                    </h2>
+                    <p class="text-xs sm:text-sm text-sage-500 dark:text-sage-300 mt-1">اقرأ واستمع لقصص هادئة وممتعة لتقوية الفهم والنطق في السياق الطبيعي.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2" id="story-level-pills"></div>
+            </div>
+
+            <!-- Stories Grid View -->
+            <div id="stories-grid-wrapper" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <!-- Story Reader View (Paper-like reading design) -->
+            <div id="story-reader-wrapper" class="hidden animate-fade max-w-3xl mx-auto">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <button type="button" onclick="closeStoryReader()" class="px-4 py-2 rounded-xl bg-white dark:bg-[#252d2d] border border-sage-200 dark:border-sage-700/50 text-sage-700 dark:text-sage-200 text-sm font-bold hover:bg-sage-50 dark:hover:bg-[#2d3838] transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i> العودة لمكتبة القصص
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="story-toggle-trans-btn" onclick="toggleAllStoryTranslations()" class="px-4 py-2 rounded-xl bg-[#f2ebe1] dark:bg-[#3a332b] text-[#7a5c38] dark:text-[#e5c9a3] text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                            <i class="fa-solid fa-language"></i> <span id="story-toggle-trans-label">إخفاء الترجمة</span>
+                        </button>
+                        <button type="button" id="complete-story-btn" onclick="toggleCurrentStoryComplete()" class="px-5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-check"></i> أتممت القصة (+30 XP)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paper Reader Container -->
+                <article class="story-reader-paper rounded-3xl p-6 sm:p-8">
+                    <div class="border-b border-[#e7e2d5] dark:border-sage-700/40 pb-5 mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span id="reader-level-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#f2ebe1] dark:bg-[#3a332b] text-[#7a5c38] dark:text-[#e5c9a3]"></span>
+                                <span id="reader-read-time" class="px-3 py-1 rounded-full text-xs font-bold bg-sage-50 dark:bg-[#1e2424] text-sage-600 dark:text-sage-300"></span>
+                            </div>
+                            <span id="reader-done-badge" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"><i class="fa-solid fa-circle-check"></i> مقروءة</span>
+                        </div>
+                        <h3 id="reader-title" class="text-2xl sm:text-3xl font-extrabold text-sage-800 dark:text-sage-100 mb-1"></h3>
+                        <p id="reader-title-ar" class="text-sm font-bold text-[#8a6a42] dark:text-[#d9b88f]"></p>
+
+                        <!-- Audio Controls for Story -->
+                        <div class="flex flex-wrap items-center gap-2 mt-4">
+                            <button type="button" id="story-play-all-btn" onclick="togglePlayAllStoryLines()" class="px-4 py-2 rounded-xl bg-[#c48d4b] hover:bg-[#ad7a3e] text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-headphones"></i> <span>استمع للقصة كاملة</span>
+                            </button>
+                            <button type="button" id="story-stop-all-btn" onclick="stopSequentialPlayback()" class="hidden px-4 py-2 rounded-xl bg-[#9e5347] text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-stop"></i> إيقاف القراءة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Story Sentences Content -->
+                    <div id="reader-lines-container" class="space-y-4"></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. CARD GAME TAB -->
         <section id="tab-games" class="hidden animate-fade">
-            <!-- Game Mode & Filter Bar -->
             <div class="bg-white dark:bg-[#252d2d] rounded-3xl p-4 sm:p-5 mb-6 border border-sage-200/80 dark:border-sage-700/40 shadow-sm flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-center gap-2 bg-sage-50 dark:bg-[#1e2424] p-1 rounded-2xl border border-sage-200/70 dark:border-sage-700/40">
                     <button type="button" onclick="switchGameMode('flashcards')" id="game-btn-flashcards" class="game-mode-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2">
@@ -417,7 +517,6 @@
                     <div class="perspective h-72 sm:h-80 w-full cursor-pointer mb-5" onclick="flipFlashcard()">
                         <div id="fc-card" class="w-full h-full">
                             <div class="flip-inner shadow-md rounded-3xl">
-                                <!-- Front -->
                                 <div class="flip-face bg-white dark:bg-[#252d2d] border border-sage-200 dark:border-sage-700/50 p-6 flex flex-col items-center justify-between text-center">
                                     <span id="fc-level-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-sage-50 dark:bg-[#1e2424] text-sage-600 dark:text-sage-300">A1</span>
                                     <div class="my-auto flex flex-col items-center gap-2">
@@ -432,7 +531,6 @@
                                         <span class="text-xs text-sage-400">اضغط لقلب البطاقة</span>
                                     </div>
                                 </div>
-                                <!-- Back -->
                                 <div class="flip-face flip-back bg-sage-600 dark:bg-[#3a5c49] text-white p-6 flex flex-col items-center justify-between text-center">
                                     <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/15">الترجمة والمثال</span>
                                     <div class="my-auto w-full">
@@ -488,7 +586,7 @@
             </div>
         </section>
 
-        <!-- 3. PROGRESS & STATS TAB -->
+        <!-- 4. PROGRESS & STATS TAB -->
         <section id="tab-progress" class="hidden animate-fade">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div class="bg-white dark:bg-[#252d2d] rounded-3xl p-6 border border-sage-200/80 dark:border-sage-700/40 shadow-sm text-center">
@@ -507,10 +605,10 @@
                 </div>
                 <div class="bg-white dark:bg-[#252d2d] rounded-3xl p-6 border border-sage-200/80 dark:border-sage-700/40 shadow-sm text-center">
                     <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-[#f2ebe1] dark:bg-[#3a332b] text-[#c48d4b] flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-fire"></i>
+                        <i class="fa-solid fa-feather-pointed"></i>
                     </div>
-                    <p class="text-xs font-bold text-sage-500 dark:text-sage-300">سلسلة التعلم اليومية</p>
-                    <h3 id="stat-streak" class="text-3xl font-extrabold text-sage-800 dark:text-sage-100 mt-1">1 يوم</h3>
+                    <p class="text-xs font-bold text-sage-500 dark:text-sage-300">القصص المقروءة</p>
+                    <h3 id="stat-completed-stories" class="text-3xl font-extrabold text-sage-800 dark:text-sage-100 mt-1">0</h3>
                 </div>
             </div>
 
@@ -538,7 +636,7 @@
         <div class="bg-white dark:bg-[#252d2d] rounded-3xl p-6 max-w-sm w-full border border-sage-200 dark:border-sage-700/50 shadow-xl text-center">
             <div class="text-3xl mb-3">⚠️</div>
             <h3 class="text-lg font-extrabold mb-2">إعادة ضبط التقدم؟</h3>
-            <p class="text-xs text-sage-500 dark:text-sage-300 mb-5">سيؤدي هذا إلى مسح نقاط الخبرة والدروس المكتملة المحفوظة على جهازك فقط.</p>
+            <p class="text-xs text-sage-500 dark:text-sage-300 mb-5">سيؤدي هذا إلى مسح نقاط الخبرة والدروس والقصص المكتملة المحفوظة على جهازك فقط.</p>
             <div class="flex gap-2">
                 <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-sage-100 dark:bg-[#1e2424] text-sage-700 dark:text-sage-200 text-xs font-bold">إلغاء</button>
                 <button type="button" onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-[#9e5347] text-white text-xs font-bold">نعم، امسح</button>
@@ -551,9 +649,8 @@
 
     <script>
         /* ============================================================================
-           CURRICULUM_DATA — قسم البيانات الرئيسي (مفتوح للتعديل لك فقط عبر GitHub)
-           ============================================================================
-        */
+           CURRICULUM_DATA
+        ============================================================================ */
         const LEVELS = [
             { id: 'A1', nameAr: 'مبتدئ', nameEn: 'Beginner' },
             { id: 'A2', nameAr: 'أساسي', nameEn: 'Elementary' },
@@ -903,15 +1000,237 @@
         };
 
         /* ============================================================================
+           STORIES_DATA — مكتبة القصص المستقلة
+        ============================================================================ */
+        const STORIES_DATA = {
+            de: [
+                {
+                    id: 'de_a1_1',
+                    level: 'A1',
+                    time: '2 د',
+                    title: 'Ein ruhiger Morgen im Café',
+                    titleAr: 'صباح هادئ في المقهى',
+                    icon: 'fa-mug-hot',
+                    lines: [
+                        { text: 'Guten Morgen! Es ist acht Uhr und die Sonne scheint.', ar: 'صباح الخير! الساعة الثامنة والشمس مشرقة.' },
+                        { text: 'Ich gehe in ein kleines Café in der Nähe vom Bahnhof.', ar: 'أذهب إلى مقهى صغير بالقرب من محطة القطار.' },
+                        { text: 'Der Kellner lächelt und bringt mir eine Tasse Kaffee und ein Glas Wasser.', ar: 'يبتسم النادل ويحضر لي فنجان قهوة وكوب ماء.' },
+                        { text: 'Das frische Brot schmeckt sehr lecker.', ar: 'الخبز الطازج طعمه لذيذ جداً.' },
+                        { text: 'Ich habe heute viel Zeit und lerne Deutsch in Ruhe.', ar: 'لدي اليوم وقت طويل وأتعلم الألمانية بهدوء.' }
+                    ]
+                },
+                {
+                    id: 'de_a2_1',
+                    level: 'A2',
+                    time: '3 د',
+                    title: 'Der neue Kollege in der Küche',
+                    titleAr: 'الزميل الجديد في المطبخ',
+                    icon: 'fa-utensils',
+                    lines: [
+                        { text: 'Heute beginnt ein neuer Kollege in unserer Küche.', ar: 'اليوم يبدأ زميل جديد العمل في مطبخنا.' },
+                        { text: 'Wir müssen das Abendessen für viele Gäste vorbereiten.', ar: 'يجب أن نحضّر العشاء للعديد من الضيوف.' },
+                        { text: 'Er hat schon drei Jahre Erfahrung und arbeitet sehr ruhig.', ar: 'لديه بالفعل ثلاث سنوات خبرة ويعمل بهدوء شديد.' },
+                        { text: 'Am Ende des Tages geben uns die Gäste ein tolles Kompliment.', ar: 'في نهاية اليوم يقدم لنا الضيوف إطراءً رائعاً.' }
+                    ]
+                },
+                {
+                    id: 'de_b1_1',
+                    level: 'B1',
+                    time: '4 د',
+                    title: 'Eine wichtige Entscheidung',
+                    titleAr: 'قرار مهم',
+                    icon: 'fa-compass',
+                    lines: [
+                        { text: 'Seit zwei Jahren träume ich davon, ein eigenes kleines Projekt zu starten.', ar: 'منذ عامين وأنا أحلم بأن أبدأ مشروعي الصغير الخاص.' },
+                        { text: 'Es ist nicht immer leicht, aber ich weiß, dass jeder Schritt zählt.', ar: 'الأمر ليس سهلاً دائماً، لكنني أعرف أن كل خطوة مهمة.' },
+                        { text: 'Weil ich regelmäßig übe, fühle ich mich jeden Tag sicherer.', ar: 'لأنني أتدرب بانتظام، أشعر بثقة أكبر كل يوم.' },
+                        { text: 'Mit Unterstützung guter Freunde finden wir immer eine kluge Lösung.', ar: 'بدعم الأصدقاء الجيدين نجد دائماً حلاً ذكياً.' }
+                    ]
+                },
+                {
+                    id: 'de_b2_1',
+                    level: 'B2',
+                    time: '4 د',
+                    title: 'Gleichgewicht im Alltag',
+                    titleAr: 'التوازن في الحياة اليومية',
+                    icon: 'fa-scale-balanced',
+                    lines: [
+                        { text: 'In einer schnellen Welt ist das Gleichgewicht zwischen Arbeit und Ruhe eine echte Herausforderung.', ar: 'في عالم سريع، يُعد التوازن بين العمل والراحة تحدياً حقيقياً.' },
+                        { text: 'Obwohl wir viele Aufgaben haben, sollten wir uns Zeit für Pausen nehmen.', ar: 'بالرغم من أن لدينا مهام كثيرة، ينبغي أن نخصص وقتاً للراحة.' },
+                        { text: 'Ein zuverlässiger Plan hilft uns dabei, den Überblick zu behalten.', ar: 'الخطة الموثوقة تساعدنا في الحفاظ على الرؤية الواضحة.' },
+                        { text: 'So sieht man schon nach wenigen Wochen einen deutlichen Fortschritt.', ar: 'بهذه الطريقة يرى المرء تقدماً واضحاً بعد أسابيع قليلة.' }
+                    ]
+                },
+                {
+                    id: 'de_c1_1',
+                    level: 'C1',
+                    time: '5 د',
+                    title: 'Die Kraft der Gelassenheit',
+                    titleAr: 'قوة الهدوء والرزانة',
+                    icon: 'fa-mountain-sun',
+                    lines: [
+                        { text: 'Wer in schwierigen Momenten seine Gelassenheit bewahrt, trifft meist die klügeren Entscheidungen.', ar: 'من يحافظ على هدوئه في اللحظات الصعبة يتخذ في الغالب القرارات الأذكى.' },
+                        { text: 'Nachhaltigkeit im Lernen bedeutet, ohne Überdruck und mit konstanter Neugier voranzugehen.', ar: 'الاستدامة في التعلم تعني المضي قدماً بدون ضغط زائد وبفضول مستمر.' },
+                        { text: 'Eine differenzierte Perspektive ist dabei unabdingbar, um echte Zusammenhänge zu verstehen.', ar: 'الرؤية المتوازنة والدقيقة أمر لا غنى عنه لفهم العلاقات الحقيقية بين الأمور.' }
+                    ]
+                }
+            ],
+            en: [
+                {
+                    id: 'en_a1_1',
+                    level: 'A1',
+                    time: '2 د',
+                    title: 'A Peaceful Morning Walk',
+                    titleAr: 'نزهة صباحية هادئة',
+                    icon: 'fa-sun',
+                    lines: [
+                        { text: 'Good morning! The sky is clear and the breeze feels gentle.', ar: 'صباح الخير! السماء صافية والنسيم لطيف.' },
+                        { text: 'I walk by the beach with a bottle of cool water.', ar: 'أمشي بجانب الشاطئ ومعي زجاجة ماء بارد.' },
+                        { text: 'On my way back, I buy fresh bread from a small shop.', ar: 'في طريق عودتي، أشتري خبزاً طازجاً من متجر صغير.' },
+                        { text: 'I meet my friend and we practice English together.', ar: 'أقابل صديقي ونتدرب على الإنجليزية معاً.' }
+                    ]
+                },
+                {
+                    id: 'en_a2_1',
+                    level: 'A2',
+                    time: '3 د',
+                    title: 'Preparing for a Big Day',
+                    titleAr: 'الاستعداد ليوم مهم',
+                    icon: 'fa-calendar-day',
+                    lines: [
+                        { text: 'This week my schedule is very clear and organized.', ar: 'هذا الأسبوع جدولي واضح ومنظم جداً.' },
+                        { text: 'Every morning I spend twenty minutes listening to improve my accent.', ar: 'كل صباح أقضي عشرين دقيقة في الاستماع لتحسين لهجتي.' },
+                        { text: 'A friend gave me a great recommendation for a quiet café.', ar: 'أعطاني صديق توصية رائعة لمقهى هادئ.' },
+                        { text: 'Small habits always make life easier and more comfortable.', ar: 'العادات الصغيرة تجعل الحياة دائماً أسهل وأكثر راحة.' }
+                    ]
+                },
+                {
+                    id: 'en_b1_1',
+                    level: 'B1',
+                    time: '4 د',
+                    title: 'Step by Step',
+                    titleAr: 'خطوة بخطوة',
+                    icon: 'fa-stairs',
+                    lines: [
+                        { text: 'Being consistent matters much more than trying to move too fast.', ar: 'الاستمرارية أهم بكثير من محاولة التحرك بسرعة مفرطة.' },
+                        { text: 'Whenever you speak daily, you build real confidence over time.', ar: 'كلما تحدثت يومياً، تبني ثقة حقيقية مع مرور الوقت.' },
+                        { text: 'Every new skill is an opportunity to grow and find smart solutions.', ar: 'كل مهارة جديدة هي فرصة للنمو وإيجاد حلول ذكية.' }
+                    ]
+                },
+                {
+                    id: 'en_b2_1',
+                    level: 'B2',
+                    time: '4 د',
+                    title: 'Breaking the Ice',
+                    titleAr: 'كسر الجمود',
+                    icon: 'fa-comments',
+                    lines: [
+                        { text: 'A warm smile is often the simplest way to break the ice with new people.', ar: 'الابتسامة الدافئة غالباً هي أبسط طريقة لكسر الجمود مع الناس الجدد.' },
+                        { text: 'Adaptable minds welcome feedback and see every challenge as a lesson.', ar: 'العقول المرنة ترحب بالملاحظات وترى كل تحدٍ كدرس.' },
+                        { text: 'In the long run, keeping a healthy balance helps you stay reliable.', ar: 'على المدى الطويل، الحفاظ على توازن صحي يساعدك على البقاء موثوقاً.' }
+                    ]
+                },
+                {
+                    id: 'en_c1_1',
+                    level: 'C1',
+                    time: '5 د',
+                    title: 'Quiet Composure',
+                    titleAr: 'الاتزان الهادئ',
+                    icon: 'fa-feather',
+                    lines: [
+                        { text: 'People naturally thrive in environments built on trust and quiet composure.', ar: 'يزدهر الناس بطبيعتهم في بيئات مبنية على الثقة والاتزان الهادئ.' },
+                        { text: 'When you stay resilient and meticulous, remarkable progress becomes inevitable.', ar: 'عندما تبقى مرناً ودقيقاً، يصبح التقدم الملحوظ أمراً حتمياً.' },
+                        { text: 'After a focused session, it is always wise to call it a day and rest.', ar: 'بعد جلسة مركزة، من الحكمة دائماً إنهاء العمل لهذا اليوم وأخذ قسط من الراحة.' }
+                    ]
+                }
+            ],
+            es: [
+                {
+                    id: 'es_a1_1',
+                    level: 'A1',
+                    time: '2 د',
+                    title: 'Un café con un amigo',
+                    titleAr: 'قهوة مع صديق',
+                    icon: 'fa-mug-saucer',
+                    lines: [
+                        { text: '¡Buenos días! Hoy hace buen tiempo y tengo tiempo libre.', ar: 'صباح الخير! الطقس جميل اليوم ولدي وقت فراغ.' },
+                        { text: 'Voy a una cafetería tranquila con mi amigo.', ar: 'أذهب إلى مقهى هادئ مع صديقي.' },
+                        { text: 'Pedimos pan caliente y un vaso de agua fresca.', ar: 'نطلب خبزاً ساخناً وكوب ماء بارد.' },
+                        { text: 'El español es un idioma muy bonito para conversar.', ar: 'الإسبانية لغة جميلة جداً للمحادثة.' }
+                    ]
+                },
+                {
+                    id: 'es_a2_1',
+                    level: 'A2',
+                    time: '3 د',
+                    title: 'Una buena experiencia',
+                    titleAr: 'تجربة جميلة',
+                    icon: 'fa-map-location-dot',
+                    lines: [
+                        { text: 'Ayer fue una experiencia inolvidable cerca del mar.', ar: 'كان أمس تجربة لا تُنسى بالقرب من البحر.' },
+                        { text: 'Encontré un lugar muy cómodo para leer y mejorar mi pronunciación.', ar: 'وجدت مكاناً مريحاً جداً للقراءة وتحسين نطقي.' },
+                        { text: 'Mañana tengo una cita importante, pero hoy descanso tranquilo.', ar: 'غداً لدي موعد مهم، لكن اليوم أرتاح بهدوء.' }
+                    ]
+                },
+                {
+                    id: 'es_b1_1',
+                    level: 'B1',
+                    time: '4 د',
+                    title: 'La clave del progreso',
+                    titleAr: 'مفتاح التقدم',
+                    icon: 'fa-seedling',
+                    lines: [
+                        { text: 'La constancia es la verdadera clave del dominio en cualquier idioma.', ar: 'الاستمرارية هي المفتاح الحقيقي للإتقان في أي لغة.' },
+                        { text: 'Aprovecha cada oportunidad de escuchar y repetir en voz alta.', ar: 'اغتنم كل فرصة للاستماع والتكرار بصوت مسموع.' },
+                        { text: 'Con apoyo y paciencia, tu progreso se nota muchísimo.', ar: 'مع الدعم والصبر، تقدمك يظهر بشكل كبير جداً.' }
+                    ]
+                }
+            ],
+            ar: [
+                {
+                    id: 'ar_a1_1',
+                    level: 'A1',
+                    time: '2 د',
+                    title: 'صباح هادئ في دهب',
+                    titleAr: 'قراءة بسيطة باللغة العربية',
+                    icon: 'fa-sun',
+                    lines: [
+                        { text: 'صباح الخير، السماء صافية والبحر هادئ وجميل.', ar: 'تحية صباحية ووصف للجو الهادئ.' },
+                        { text: 'أشرب كوباً من الماء وأبدأ يومي بهدوء وتنظيم.', ar: 'عادة صباحية صحية.' },
+                        { text: 'في المساء ألتقي بصديقي ونتحدث عن أهدافنا الجديدة.', ar: 'لقاء الأصدقاء في المساء.' }
+                    ]
+                },
+                {
+                    id: 'ar_b1_1',
+                    level: 'B1',
+                    time: '3 د',
+                    title: 'قليل دائم',
+                    titleAr: 'قيمة الاستمرار في التعلم',
+                    icon: 'fa-leaf',
+                    lines: [
+                        { text: 'الاستمرار في التعلم اليومي يصنع فرقاً كبيراً مع مرور الوقت.', ar: 'أهمية المواظبة اليومية.' },
+                        { text: 'قليل دائم خير من كثير منقطع، لذلك خصص وقتاً بسيطاً كل يوم.', ar: 'حكمة عربية شهيرة.' },
+                        { text: 'الثقة بالنفس تنمو مع كل كلمة جديدة تتقنها وتستخدمها.', ar: 'بناء الثقة بالممارسة.' }
+                    ]
+                }
+            ]
+        };
+
+        /* ============================================================================
            APP STATE & LOCAL STORAGE
         ============================================================================ */
-        const STORAGE_KEY = 'wordflow_v3_progress';
+        const STORAGE_KEY = 'wordflow_v4_progress';
         let userState = loadState();
         let currentTab = 'lessons';
         let currentTargetLang = userState.targetLang || 'de';
         let currentLevel = userState.lastLevel || 'A1';
         let activeLessonNumber = null;
         let currentLessonSection = 'vocab';
+
+        // Stories state
+        let currentStoryLevel = 'ALL';
+        let activeStoryId = null;
+        let showStoryTranslations = true;
 
         // Sequential playback state
         let isPlayingSequence = false;
@@ -933,8 +1252,12 @@
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wordflow_v3_progress');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (!parsed.completedStories) parsed.completedStories = {};
+                    return parsed;
+                }
             } catch (e) {}
             return {
                 xp: 0,
@@ -942,7 +1265,8 @@
                 theme: 'light',
                 targetLang: 'de',
                 lastLevel: 'A1',
-                completed: {}
+                completed: {},
+                completedStories: {}
             };
         }
 
@@ -960,7 +1284,7 @@
         }
 
         /* ============================================================================
-           INITIALIZATION & LANGUAGE SWITCHING (FIXED)
+           INITIALIZATION & LANGUAGE SWITCHING
         ============================================================================ */
         window.addEventListener('DOMContentLoaded', () => {
             if (userState.theme === 'dark') {
@@ -994,6 +1318,9 @@
                 } else {
                     renderLessonsGrid();
                 }
+            } else if (currentTab === 'stories') {
+                closeStoryReader();
+                renderStoriesTab();
             } else if (currentTab === 'games') {
                 initCurrentGame();
             } else if (currentTab === 'progress') {
@@ -1021,7 +1348,7 @@
         function switchMainTab(tab) {
             stopSequentialPlayback();
             currentTab = tab;
-            ['lessons', 'games', 'progress'].forEach(t => {
+            ['lessons', 'stories', 'games', 'progress'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
                 const btn = document.getElementById(`nav-${t}`);
                 if (t === tab) {
@@ -1034,12 +1361,212 @@
             if (tab === 'lessons') {
                 closeLessonDetail();
                 renderLessonsGrid();
+            } else if (tab === 'stories') {
+                closeStoryReader();
+                renderStoriesTab();
             } else if (tab === 'games') {
                 document.getElementById('game-level-select').value = currentLevel;
                 switchGameMode(currentGameMode);
             } else if (tab === 'progress') {
                 renderProgressTab();
             }
+        }
+
+        /* ============================================================================
+           STORIES LIBRARY & READER (منفصل تماماً عن الكلمات)
+        ============================================================================ */
+        function renderStoriesTab() {
+            renderStoryLevelPills();
+            renderStoriesGrid();
+        }
+
+        function renderStoryLevelPills() {
+            const container = document.getElementById('story-level-pills');
+            container.innerHTML = '';
+            const opts = [{ id: 'ALL', label: 'الكل' }, ...LEVELS.map(l => ({ id: l.id, label: l.id }))];
+            opts.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                const isActive = opt.id === currentStoryLevel;
+                btn.className = isActive
+                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-[#c48d4b] text-white shadow-sm transition'
+                    : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-[#252d2d] text-sage-600 dark:text-sage-300 border border-sage-200 dark:border-sage-700/50 hover:bg-[#f2ebe1]/60 transition';
+                btn.innerText = opt.label;
+                btn.onclick = () => {
+                    currentStoryLevel = opt.id;
+                    renderStoryLevelPills();
+                    renderStoriesGrid();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderStoriesGrid() {
+            const grid = document.getElementById('stories-grid-wrapper');
+            grid.innerHTML = '';
+            const list = (STORIES_DATA[currentTargetLang] || []).filter(s => currentStoryLevel === 'ALL' || s.level === currentStoryLevel);
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-[#252d2d] rounded-3xl p-8 text-center border border-sage-200/80 dark:border-sage-700/40">
+                        <p class="text-sm font-bold text-sage-600 dark:text-sage-300">لا توجد قصص في هذا المستوى حالياً. اختر "الكل" أو مستوى آخر.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const isLtr = CURRICULUM_DATA[currentTargetLang].dir === 'ltr';
+
+            list.forEach(story => {
+                const isDone = !!userState.completedStories[story.id];
+                const card = document.createElement('div');
+                card.onclick = () => openStoryReader(story.id);
+                card.className = 'story-card cursor-pointer rounded-3xl p-5 flex flex-col justify-between min-h-[175px]';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-[#f2ebe1] dark:bg-[#3a332b] text-[#7a5c38] dark:text-[#e5c9a3] latin-text">${story.level}</span>
+                                <span class="text-[11px] font-bold text-sage-500 dark:text-sage-400"><i class="fa-regular fa-clock ml-1"></i>${story.time}</span>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl ${isDone ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-sage-50 dark:bg-[#1e2424] text-[#c48d4b]'} flex items-center justify-center">
+                                <i class="fa-solid ${isDone ? 'fa-check' : story.icon}"></i>
+                            </span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-sage-800 dark:text-sage-100 mb-1 ${isLtr ? 'latin-text text-left' : ''}">${story.title}</h3>
+                        <p class="text-xs font-bold text-[#8a6a42] dark:text-[#d9b88f]">${story.titleAr}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 pt-3 border-t border-sage-100 dark:border-sage-700/40 text-xs font-bold text-sage-600 dark:text-sage-300">
+                        <span>${story.lines.length} جمل مع نطق صوتي</span>
+                        <span class="text-[#c48d4b] flex items-center gap-1">اقرأ الآن <i class="fa-solid fa-arrow-left text-[10px]"></i></span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openStoryReader(storyId) {
+            stopSequentialPlayback();
+            const story = (STORIES_DATA[currentTargetLang] || []).find(s => s.id === storyId);
+            if (!story) return;
+
+            activeStoryId = storyId;
+            document.getElementById('stories-grid-wrapper').classList.add('hidden');
+            document.getElementById('story-reader-wrapper').classList.remove('hidden');
+
+            const isLtr = CURRICULUM_DATA[currentTargetLang].dir === 'ltr';
+            const isDone = !!userState.completedStories[story.id];
+
+            document.getElementById('reader-level-badge').innerText = `${CURRICULUM_DATA[currentTargetLang].nameAr} • ${story.level}`;
+            document.getElementById('reader-read-time').innerText = `وقت القراءة: ${story.time}`;
+            document.getElementById('reader-title').innerText = story.title;
+            document.getElementById('reader-title').className = `text-2xl sm:text-3xl font-extrabold text-sage-800 dark:text-sage-100 mb-1 ${isLtr ? 'latin-text text-left' : ''}`;
+            document.getElementById('reader-title-ar').innerText = story.titleAr;
+
+            document.getElementById('reader-done-badge').classList.toggle('hidden', !isDone);
+            const completeBtn = document.getElementById('complete-story-btn');
+            if (isDone) {
+                completeBtn.className = 'px-5 py-2 rounded-xl bg-sage-200 dark:bg-[#2e3b36] text-sage-800 dark:text-sage-200 text-xs sm:text-sm font-bold transition flex items-center gap-2';
+                completeBtn.innerHTML = '<i class="fa-solid fa-check-double"></i> مقروءة ✓';
+            } else {
+                completeBtn.className = 'px-5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2';
+                completeBtn.innerHTML = '<i class="fa-solid fa-check"></i> أتممت القصة (+30 XP)';
+            }
+
+            const container = document.getElementById('reader-lines-container');
+            container.innerHTML = '';
+
+            story.lines.forEach((line, idx) => {
+                const div = document.createElement('div');
+                div.id = `story-line-${idx}`;
+                div.className = 'story-line-item p-4 rounded-2xl bg-white/80 dark:bg-[#1e2424]/70 border border-[#e7e2d5]/80 dark:border-sage-700/30 flex items-start justify-between gap-3';
+                div.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <p class="text-base sm:text-lg font-bold text-sage-800 dark:text-sage-100 leading-relaxed ${isLtr ? 'latin-text text-left' : ''}">${line.text}</p>
+                        <p class="story-line-trans text-xs sm:text-sm text-[#7a5c38] dark:text-[#e5c9a3] mt-1.5 ${showStoryTranslations ? '' : 'hidden'}">${line.ar}</p>
+                    </div>
+                    <button type="button" onclick="speakWord('${escapeQuotes(line.text)}', '${currentTargetLang}')" class="w-9 h-9 rounded-xl bg-[#f2ebe1] dark:bg-[#3a332b] text-[#8a6a42] dark:text-[#e5c9a3] hover:opacity-85 transition flex items-center justify-center shrink-0" title="استمع للجملة">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function closeStoryReader() {
+            stopSequentialPlayback();
+            activeStoryId = null;
+            document.getElementById('story-reader-wrapper').classList.add('hidden');
+            document.getElementById('stories-grid-wrapper').classList.remove('hidden');
+            renderStoriesGrid();
+        }
+
+        function toggleAllStoryTranslations() {
+            showStoryTranslations = !showStoryTranslations;
+            document.querySelectorAll('.story-line-trans').forEach(el => {
+                el.classList.toggle('hidden', !showStoryTranslations);
+            });
+            document.getElementById('story-toggle-trans-label').innerText = showStoryTranslations ? 'إخفاء الترجمة' : 'إظهار الترجمة';
+        }
+
+        function toggleCurrentStoryComplete() {
+            if (!activeStoryId) return;
+            if (userState.completedStories[activeStoryId]) {
+                delete userState.completedStories[activeStoryId];
+                showToast('تم إلغاء علامة القراءة', 'info');
+            } else {
+                userState.completedStories[activeStoryId] = true;
+                userState.xp = (userState.xp || 0) + 30;
+                showToast('رائع! أتممت القصة (+30 XP) 📖', 'success');
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 }, colors: ['#c48d4b', '#4a7c59', '#e5c9a3'] });
+                }
+            }
+            saveState();
+            openStoryReader(activeStoryId);
+        }
+
+        function togglePlayAllStoryLines() {
+            if (isPlayingSequence) {
+                stopSequentialPlayback();
+                return;
+            }
+            const story = (STORIES_DATA[currentTargetLang] || []).find(s => s.id === activeStoryId);
+            if (!story || !('speechSynthesis' in window)) return;
+
+            isPlayingSequence = true;
+            sequenceIndex = 0;
+
+            const playBtn = document.getElementById('story-play-all-btn');
+            const stopBtn = document.getElementById('story-stop-all-btn');
+            if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-wave-square"></i> <span>جارٍ القراءة...</span>';
+            if (stopBtn) stopBtn.classList.remove('hidden');
+
+            function playNextLine() {
+                if (!isPlayingSequence || sequenceIndex >= story.lines.length) {
+                    stopSequentialPlayback();
+                    return;
+                }
+                clearSpeakingHighlights();
+                const lineEl = document.getElementById(`story-line-${sequenceIndex}`);
+                if (lineEl) {
+                    lineEl.classList.add('is-speaking');
+                    lineEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                const utter = new SpeechSynthesisUtterance(story.lines[sequenceIndex].text);
+                utter.lang = CURRICULUM_DATA[currentTargetLang]?.speechLang || 'en-US';
+                utter.rate = 0.88;
+                utter.onend = () => {
+                    sequenceIndex++;
+                    setTimeout(playNextLine, 400);
+                };
+                utter.onerror = () => {
+                    sequenceIndex++;
+                    setTimeout(playNextLine, 200);
+                };
+                window.speechSynthesis.speak(utter);
+            }
+            playNextLine();
         }
 
         /* ============================================================================
@@ -1174,11 +1701,9 @@
                 completeBtn.innerHTML = '<i class="fa-solid fa-check"></i> إتمام الدرس (+25 XP)';
             }
 
-            // Render Section 1: Standalone Vocabulary List Table
             const vocabTbody = document.getElementById('detail-vocab-list');
             vocabTbody.innerHTML = '';
 
-            // Render Section 2: Ordered Sentences List
             const sentList = document.getElementById('detail-sentences-ordered');
             sentList.innerHTML = '';
 
@@ -1190,7 +1715,6 @@
                     ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md latin-text gender-${item.article}">${item.article}</span>`
                     : '';
 
-                // Row in Vocabulary Table
                 const tr = document.createElement('tr');
                 tr.id = `vocab-row-${idx}`;
                 tr.className = 'hover:bg-sage-50/70 dark:hover:bg-[#2a3434]/60 transition';
@@ -1212,7 +1736,6 @@
                 `;
                 vocabTbody.appendChild(tr);
 
-                // Card in Ordered Sentences Section
                 const sCard = document.createElement('div');
                 sCard.id = `seq-card-${idx}`;
                 sCard.className = 'bg-white dark:bg-[#252d2d] rounded-2xl p-4 border border-sage-200/80 dark:border-sage-700/40 shadow-sm flex items-start justify-between gap-3 transition-all';
@@ -1277,7 +1800,7 @@
         }
 
         /* ============================================================================
-           SEQUENTIAL AUDIO PLAYBACK (PLAY ALL IN ORDER)
+           SEQUENTIAL AUDIO PLAYBACK
         ============================================================================ */
         function clearSpeakingHighlights() {
             document.querySelectorAll('.is-speaking').forEach(el => el.classList.remove('is-speaking'));
@@ -1293,6 +1816,11 @@
             const stopBtn = document.getElementById('stop-all-seq-btn');
             if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>تشغيل الكل بالترتيب</span>';
             if (stopBtn) stopBtn.classList.add('hidden');
+
+            const sPlayBtn = document.getElementById('story-play-all-btn');
+            const sStopBtn = document.getElementById('story-stop-all-btn');
+            if (sPlayBtn) sPlayBtn.innerHTML = '<i class="fa-solid fa-headphones"></i> <span>استمع للقصة كاملة</span>';
+            if (sStopBtn) sStopBtn.classList.add('hidden');
         }
 
         function togglePlayAllSentences() {
@@ -1574,8 +2102,9 @@
         ============================================================================ */
         function renderProgressTab() {
             document.getElementById('stat-total-xp').innerText = `${userState.xp || 0} XP`;
-            document.getElementById('stat-streak').innerText = `${userState.streak || 1} يوم`;
             document.getElementById('stat-lang-name').innerText = CURRICULUM_DATA[currentTargetLang].nameAr;
+            const totalStories = Object.keys(userState.completedStories || {}).length;
+            document.getElementById('stat-completed-stories').innerText = totalStories;
 
             let totalLangDone = 0;
             const list = document.getElementById('level-progress-list');
@@ -1614,7 +2143,8 @@
                 theme: userState.theme,
                 targetLang: currentTargetLang,
                 lastLevel: currentLevel,
-                completed: {}
+                completed: {},
+                completedStories: {}
             };
             saveState();
             closeResetModal();
