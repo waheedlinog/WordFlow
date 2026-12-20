@@ -3,46 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WordFlow — تعلم اللغات</title>
+  <title>WordFlow — تعلم اللغات بهدوء وتنظيم</title>
   <link rel="stylesheet" href="ui.css" />
 </head>
 <body>
   <div class="app">
-    <!-- الهيدر -->
-    <header class="header">
+    <!-- الهيدر العلوي -->
+    <header class="topbar">
       <div class="brand">
-        <span class="logo">WF</span>
+        <div class="logo-leaf">🌿</div>
         <div>
           <h1>WordFlow</h1>
-          <p class="subtitle">مساحة هادئة لتعلّم اللغات</p>
+          <p class="subtitle">تعلم اللغات بهدوء وتنظيم • A1 → C1</p>
         </div>
       </div>
-      <div class="lang-controls">
-        <label>
-          <span>أتعلم:</span>
-          <select id="learn-lang-select"></select>
-        </label>
-        <label>
-          <span>لغتي:</span>
-          <select id="native-lang-select"></select>
-        </label>
+
+      <div class="top-actions">
+        <span class="xp-pill" id="xp-badge">XP 0 🌱</span>
+        <button class="icon-btn" id="theme-toggle" title="الوضع الليلي">🌙</button>
+
+        <!-- قائمة الـ 3 نقاط (بديل السطر السفلي) -->
+        <div class="menu-wrap">
+          <button class="icon-btn" id="menu-btn" title="الإعدادات">⋮</button>
+          <div class="dropdown-menu hidden" id="settings-menu">
+            <div class="menu-item">
+              <label for="learn-lang-select">لغة التعلم</label>
+              <select id="learn-lang-select"></select>
+            </div>
+            <div class="menu-item">
+              <label for="native-lang-select">اللغة الأم</label>
+              <select id="native-lang-select"></select>
+            </div>
+            <div class="menu-item">
+              <label for="voice-gender-select">الصوت</label>
+              <select id="voice-gender-select">
+                <option value="male">آدم (رجل)</option>
+                <option value="female">سارة (امرأة)</option>
+              </select>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- شريط التنقل -->
-    <nav class="tabs" id="main-tabs">
-      <button class="tab active" data-tab="lessons">الدروس والكلمات</button>
-      <button class="tab" data-tab="stories">القصص</button>
-      <button class="tab" data-tab="quiz">المسابقات</button>
-      <button class="tab" data-tab="match">لعبة المطابقة</button>
+    <!-- شريط التبويبات (2x2 على الموبايل) -->
+    <nav class="tabs-box" id="main-tabs">
+      <button class="tab active" data-tab="lessons">📖 المسار والدروس</button>
+      <button class="tab" data-tab="stories">🪶 القصص</button>
+      <button class="tab" data-tab="match">🎮 لعبة البطاقات</button>
+      <button class="tab" data-tab="quiz">📊 التقدم</button>
     </nav>
 
-    <!-- المحتوى -->
+    <!-- المحتوى الرئيسي -->
     <main class="content">
       <section id="tab-lessons" class="panel active"></section>
       <section id="tab-stories" class="panel"></section>
-      <section id="tab-quiz" class="panel"></section>
       <section id="tab-match" class="panel"></section>
+      <section id="tab-quiz" class="panel"></section>
     </main>
   </div>
 
@@ -50,6 +67,7 @@
   <script src="langs.js"></script>
   <script src="lessons.js"></script>
   <script src="words.js"></script>
+  <script src="words_batch_100.js"></script>
   <script src="stories.js"></script>
   <script src="quiz.js"></script>
   <script src="match.js"></script>
