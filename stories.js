@@ -112,3 +112,22 @@ window.WF_STORIES = {
     }
   ]
 };
+// دالة إضافة القصص الجديدة تلقائياً بدون تكرار
+window.wfAddStories = function (lang, list) {
+  window.WF_STORIES = window.WF_STORIES || { de: [], en: [], ar: [] };
+  if (!Array.isArray(window.WF_STORIES[lang])) window.WF_STORIES[lang] = [];
+
+  const arr = window.WF_STORIES[lang];
+  const seen = new Set(arr.map(s => (s.id || s.title || "").trim().toLowerCase()));
+
+  list.forEach(story => {
+    const key = (story.id || story.title || "").trim().toLowerCase();
+    if (!key || seen.has(key)) return;
+    arr.push(story);
+    seen.add(key);
+  });
+};
+
+// ==================================================
+// === الصق أي قصص جديدة تحت السطر ده مباشرة ===
+// ==================================================
