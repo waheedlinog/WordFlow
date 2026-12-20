@@ -1,4 +1,4 @@
-/* WordFlow - ملف اللغات (تقدر تضيف أي لغة جديدة هنا مستقبلاً) */
+/* WordFlow - ملف اللغات (الألمانية، الإنجليزية، العربية) */
 window.WF_LANGS = {
   de: {
     code: "de",
@@ -19,16 +19,6 @@ window.WF_LANGS = {
     voice: "en-US",
     hasArticles: false,
     articles: []
-  },
-  es: {
-    code: "es",
-    name: "الإسبانية",
-    nativeName: "Español",
-    flag: "🇪🇸",
-    dir: "ltr",
-    voice: "es-ES",
-    hasArticles: true,
-    articles: ["el", "la", "los", "las"]
   },
   ar: {
     code: "ar",
