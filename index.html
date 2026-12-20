@@ -1,225 +1,58 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="light">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WordFlow | تعلم اللغات بهدوء وتنظيم</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        arabic: ['Tajawal', 'sans-serif'],
-                        latin: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#f6f7f0',
-                        sage: {
-                            50: '#f1f5f3',
-                            100: '#e2ebe6',
-                            200: '#cce3de',
-                            300: '#9cbda9',
-                            500: '#5f8d72',
-                            600: '#447258',
-                            700: '#355c46',
-                            800: '#273830',
-                            900: '#1c2420',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: linear-gradient(180deg, #f8f8f2 0%, #eff2ea 100%);
-            color: #273830;
-            padding-bottom: 84px;
-            min-height: 100vh;
-        }
-        .dark body {
-            background: #1a211e;
-            color: #e6eee9;
-        }
-        .latin-text { font-family: 'Plus Jakarta Sans', sans-serif; direction: ltr; unicode-bidi: isolate; }
-
-        /* 3D Roadmap Nodes */
-        .node-done {
-            background: linear-gradient(180deg, #629879 0%, #447258 100%);
-            border: 3px solid #ffffff;
-            box-shadow: 0 7px 0 #315340, 0 10px 18px rgba(49,83,64,0.28);
-        }
-        .node-current {
-            background: linear-gradient(180deg, #f3cd78 0%, #e0ab43 100%);
-            border: 4px solid #fffdf5;
-            box-shadow: 0 7px 0 #b88424, 0 0 0 6px rgba(224,171,67,0.24), 0 14px 24px rgba(184,132,36,0.3);
-        }
-        .node-locked {
-            background: linear-gradient(180deg, #ece3cf 0%, #d9ceb5 100%);
-            border: 3px solid #f7f3e8;
-            box-shadow: 0 6px 0 #b9ae95, 0 8px 14px rgba(0,0,0,0.08);
-        }
-        .dark .node-locked {
-            background: linear-gradient(180deg, #3c4540 0%, #2d3531 100%);
-            border-color: #4d5852;
-            box-shadow: 0 6px 0 #1c211e;
-        }
-
-        .top-menu-dropdown {
-            box-shadow: 0 14px 36px -8px rgba(39, 56, 48, 0.22);
-            transform-origin: top left;
-            animation: menuPop 0.18s ease-out;
-        }
-        @keyframes menuPop {
-            from { opacity: 0; transform: scale(0.95) translateY(-6px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WordFlow — تعلم اللغات</title>
+  <link rel="stylesheet" href="ui.css" />
 </head>
-<body class="flex flex-col">
-
-    <!-- ================= HEADER ================= -->
-    <header class="sticky top-0 z-40 bg-[#f6f7f0]/90 dark:bg-[#1a211e]/90 backdrop-blur-md border-b border-[#e5e2d5] dark:border-sage-800/60">
-        <div class="max-w-md mx-auto px-4 pt-3 pb-2.5">
-            <div class="flex items-center justify-between">
-                <div class="w-9"></div>
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center shadow-sm">
-                        <i class="fa-solid fa-leaf text-lg"></i>
-                    </div>
-                    <div class="text-right">
-                        <h1 class="text-xl font-extrabold latin-text leading-none text-sage-800 dark:text-white">WordFlow</h1>
-                        <p class="text-[11px] font-medium text-sage-500 dark:text-sage-300 mt-0.5">تعلم اللغات بهدوء وتنظيم</p>
-                    </div>
-                </div>
-
-                <!-- 3-Dots Menu -->
-                <div class="relative">
-                    <button id="menu-btn" onclick="toggleTopMenu(event)" class="w-9 h-9 rounded-full hover:bg-sage-100 dark:hover:bg-sage-800 text-sage-800 dark:text-sage-200 flex items-center justify-center transition">
-                        <i class="fa-solid fa-ellipsis-vertical text-lg"></i>
-                    </button>
-                    <div id="top-menu" class="hidden top-menu-dropdown absolute left-0 mt-2 w-56 rounded-2xl bg-white dark:bg-[#242d29] border border-[#e7e2d5] dark:border-sage-700/50 py-2 z-50 text-sm">
-                        <button onclick="openMenuInfo('profile')" class="w-full text-right px-4 py-2.5 hover:bg-sage-50 dark:hover:bg-sage-800/60 flex flex-col">
-                            <span class="font-bold text-sage-800 dark:text-white">• الملف الشخصي</span>
-                            <span class="text-[11px] text-sage-500 mr-3">(تعديل الاسم)</span>
-                        </button>
-                        <div class="mx-3 border-t border-sage-100 dark:border-sage-700/40"></div>
-                        <button onclick="switchTab('progress'); toggleTopMenu();" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
-                            • التقدم والإحصائيات
-                        </button>
-                        <div class="mx-3 border-t border-sage-100 dark:border-sage-700/40"></div>
-                        <button onclick="openMenuInfo('lang')" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
-                            • اللغات
-                        </button>
-                        <div class="mx-3 border-t border-sage-100 dark:border-sage-700/40"></div>
-                        <button onclick="openMenuInfo('voice')" class="w-full text-right px-4 py-2.5 font-bold text-sage-800 dark:text-white hover:bg-sage-50 dark:hover:bg-sage-800/60">
-                            • ضبط الصوت
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-end gap-2 mt-2">
-                <div class="flex items-center gap-1.5 bg-[#e6efe9] dark:bg-sage-800/80 text-sage-700 dark:text-sage-200 px-3 py-1 rounded-full text-xs font-extrabold">
-                    <span id="xp-val">75</span> XP <i class="fa-solid fa-seedling text-sage-600 dark:text-sage-300"></i>
-                </div>
-                <button id="theme-btn" class="w-8 h-8 rounded-full bg-white dark:bg-sage-800 border border-[#e3e0d3] dark:border-sage-700 text-sage-700 dark:text-[#e5c9a3] flex items-center justify-center shadow-sm">
-                    <i class="fa-solid fa-moon dark:hidden text-xs"></i>
-                    <i class="fa-solid fa-sun hidden dark:inline text-xs"></i>
-                </button>
-            </div>
+<body>
+  <div class="app">
+    <!-- الهيدر -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo">WF</span>
+        <div>
+          <h1>WordFlow</h1>
+          <p class="subtitle">مساحة هادئة لتعلّم اللغات</p>
         </div>
+      </div>
+      <div class="lang-controls">
+        <label>
+          <span>أتعلم:</span>
+          <select id="learn-lang-select"></select>
+        </label>
+        <label>
+          <span>لغتي:</span>
+          <select id="native-lang-select"></select>
+        </label>
+      </div>
     </header>
 
-    <!-- ================= MAIN CONTENT ================= -->
-    <main class="flex-1 w-full max-w-md mx-auto px-4 pt-2 pb-6">
-
-        <!-- 1. ROADMAP / LESSONS TAB -->
-        <section id="tab-lessons" class="relative">
-            <div class="text-center mt-2 mb-1 relative z-10">
-                <div class="inline-flex flex-col items-center">
-                    <i class="fa-solid fa-trophy text-4xl text-[#e0ab43] drop-shadow-sm"></i>
-                    <span class="text-sm font-extrabold text-sage-800 dark:text-sage-100 mt-1">خط النهاية (30 درس + امتحان)</span>
-                </div>
-            </div>
-
-            <div class="relative w-full mx-auto" id="roadmap-container">
-                <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="xMidYMin slice"></svg>
-                <div id="roadmap-nodes" class="relative z-10 w-full h-full"></div>
-            </div>
-
-            <div class="text-center mt-2 pb-4 relative z-10">
-                <i class="fa-solid fa-flag-checkered text-3xl text-sage-700 dark:text-sage-300"></i>
-                <div class="text-sm font-extrabold text-sage-800 dark:text-sage-100 mt-1">خط البداية</div>
-            </div>
-        </section>
-
-        <!-- 2. STORIES TAB -->
-        <section id="tab-stories" class="hidden pt-4 space-y-4">
-            <h2 class="text-xl font-extrabold text-sage-800 dark:text-white flex items-center gap-2">
-                <i class="fa-solid fa-book-open text-sage-600"></i> مكتبة القصص
-            </h2>
-            <div id="stories-list" class="space-y-3"></div>
-        </section>
-
-        <!-- 3. PROGRESS & PARTICIPANTS TAB -->
-        <section id="tab-progress" class="hidden pt-4 space-y-4">
-            <h2 class="text-xl font-extrabold text-sage-800 dark:text-white flex items-center gap-2">
-                <i class="fa-solid fa-ranking-star text-[#e0ab43]"></i> التقدم والمشاركين
-            </h2>
-            <div class="bg-white dark:bg-[#242d29] p-5 rounded-3xl border border-[#e6e0d2] dark:border-sage-700/40 shadow-sm space-y-3">
-                <div class="flex items-center justify-between p-3 rounded-2xl bg-sage-50 dark:bg-sage-800/50">
-                    <div class="flex items-center gap-3">
-                        <span class="w-8 h-8 rounded-full bg-[#e0ab43] text-white font-extrabold flex items-center justify-center text-sm">1</span>
-                        <span id="progress-username" class="font-extrabold text-sage-800 dark:text-white">أنت (وحيد)</span>
-                    </div>
-                    <span class="font-extrabold text-sage-600 dark:text-sage-300" id="progress-xp">75 XP</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ================= BOTTOM NAVIGATION BAR ================= -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#1f2723]/95 backdrop-blur-md border-t border-[#e5e2d5] dark:border-sage-800">
-        <div class="max-w-md mx-auto grid grid-cols-3 h-[70px]">
-            <button onclick="switchTab('stories')" id="nav-stories" class="flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition">
-                <i class="fa-solid fa-book-open text-lg"></i>
-                <span class="text-xs font-bold">القصص</span>
-            </button>
-            <button onclick="switchTab('lessons')" id="nav-lessons" class="flex flex-col items-center justify-center gap-1 text-sage-700 dark:text-sage-200 bg-sage-100/70 dark:bg-sage-800/60 transition">
-                <i class="fa-solid fa-route text-lg"></i>
-                <span class="text-xs font-extrabold">الدروس</span>
-            </button>
-            <button onclick="switchTab('progress')" id="nav-progress" class="flex flex-col items-center justify-center gap-1 text-sage-500 dark:text-sage-400 transition">
-                <i class="fa-solid fa-users text-lg"></i>
-                <span class="text-xs font-bold">التقدم والمشاركين</span>
-            </button>
-        </div>
+    <!-- شريط التنقل -->
+    <nav class="tabs" id="main-tabs">
+      <button class="tab active" data-tab="lessons">الدروس والكلمات</button>
+      <button class="tab" data-tab="stories">القصص</button>
+      <button class="tab" data-tab="quiz">المسابقات</button>
+      <button class="tab" data-tab="match">لعبة المطابقة</button>
     </nav>
 
-    <!-- ================= MODAL ================= -->
-    <div id="info-modal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end justify-center p-0" onclick="if(event.target===this) closeModal()">
-        <div class="w-full max-w-md bg-white dark:bg-[#242d29] rounded-t-3xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
-            <div class="w-12 h-1.5 bg-sage-200 dark:bg-sage-700 rounded-full mx-auto mb-3"></div>
-            <h3 id="modal-title" class="text-lg font-extrabold text-sage-800 dark:text-white mb-2"></h3>
-            <div id="modal-body" class="text-sm text-sage-600 dark:text-sage-300"></div>
-        </div>
-    </div>
+    <!-- المحتوى -->
+    <main class="content">
+      <section id="tab-lessons" class="panel active"></section>
+      <section id="tab-stories" class="panel"></section>
+      <section id="tab-quiz" class="panel"></section>
+      <section id="tab-match" class="panel"></section>
+    </main>
+  </div>
 
-    <!-- ربط الملفات الأربعة المنفصلة -->
-    <script src="langs.js"></script>
-<script src="lessons.js"></script>
-   <script src="de_batch_1.js"></script>
-    <script src="de_batch_500.js"></script>
-    <script src="words_admin.js"></script>
-    <script src="stories.js"></script>
-    <script src="app.js"></script>
+  <!-- ربط ملفات المشروع بالترتيب -->
+  <script src="langs.js"></script>
+  <script src="lessons.js"></script>
+  <script src="words.js"></script>
+  <script src="stories.js"></script>
+  <script src="quiz.js"></script>
+  <script src="match.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
